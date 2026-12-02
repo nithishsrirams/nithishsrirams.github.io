@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nithish Sriram Srinivasan · Data Scientist</title>
+  <meta name="description" content="Data scientist who makes data trustworthy and generates more of it with diffusion models, across quantum, computer vision and autonomous racing. Portfolio laid out as a data pipeline, with a chatbot you can ask about me." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="portfolio.css" />
+  <link rel="stylesheet" href="projects.css" />
+</head>
+<body>
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-inner mono">
+      <div>&gt; whoami</div>
+      <div>&gt; loading: <span class="c-med">validation</span> · <span class="c-q">quantum</span> · <span class="c-cv">vision</span> · <span class="c-race">racing</span></div>
+      <div>&gt; ground truth check… <span class="c-med">OK</span></div>
+      <div class="boot-bar"><span></span></div>
+    </div>
+  </div>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav">
+    <a href="#top" class="brand"><span class="brand-mark">NS</span><span class="brand-text">NITHISH<span class="dim">://</span>SRIRAM</span></a>
+    <nav class="nav-links">
+      <a href="#ingest"><i>01</i>Ingest</a>
+      <a href="#validate"><i>02</i>Validate</a>
+      <a href="#explore"><i>03</i>Explore</a>
+      <a href="#model"><i>04</i>Model</a>
+      <a href="#evaluate"><i>05</i>Evaluate</a>
+      <a href="#deploy"><i>06</i>Deploy</a>
+    </nav>
+    <button class="btn btn-ask sm" data-ask><span class="spark" data-icon="spark"></span>Ask about me</button>
+  </header>
+
+  <aside class="rail" aria-label="Pipeline progress">
+    <div class="rail-line"><div class="rail-fill" id="railFill"></div></div>
+    <a href="#ingest"><i></i><span>01 INGEST · background</span></a>
+    <a href="#validate"><i></i><span>02 VALIDATE · core craft</span></a>
+    <a href="#explore"><i></i><span>03 EXPLORE · skills</span></a>
+    <a href="#model"><i></i><span>04 MODEL · experience</span></a>
+    <a href="#evaluate"><i></i><span>05 EVALUATE · projects</span></a>
+    <a href="#deploy"><i></i><span>06 DEPLOY · now</span></a>
+  </aside>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="hud-tag reveal"><span class="blip"></span>SYS.ONLINE // whoami</div>
+        <h1 class="glitch reveal"><span>NITHISH SRIRAM</span><span>SRINIVASAN</span></h1>
+        <p class="lede reveal">Data scientist. I make data <b class="c-med">trustworthy</b> by validating it and building ground truth, then <b class="c-df">generate more of it</b> with diffusion models.</p>
+
+        <div class="now panel reveal" aria-label="What I'm doing right now">
+          <div class="now-head mono"><span class="blip"></span>STATUS · DEC 2026</div>
+          <div class="now-row"><span class="now-k mono c-med">NOW</span><span>Data Scientist at <b>Project 990</b> <em>since Mar 2026</em></span></div>
+          <div class="now-row"><span class="now-k mono c-q">STUDYING</span><span>M.S. Data Science, <b>IU Bloomington</b> <em>GPA 3.95 · May 2027</em></span></div>
+          <div class="now-row"><span class="now-k mono c-cv">JUST DONE</span><span>Quantum data research, <b>Uncharted Lab</b> <em>May – Nov 2026</em></span></div>
+          <div class="now-row"><span class="now-k mono c-race">NEXT</span><span>Open to <b>Data Science / ML Engineering</b> roles</span></div>
+        </div>
+
+        <div class="cta reveal">
+          <button class="btn btn-ask" data-ask><span class="spark" data-icon="spark"></span>Ask about me</button>
+          <a class="btn btn-ghost" href="#pipeline">Run the pipeline <span data-icon="down"></span></a>
+          <a class="btn btn-ghost icon-only" href="assets/resume.pdf" target="_blank" rel="noopener" aria-label="Resume" data-icon="file"></a>
+          <a class="btn btn-ghost icon-only" href="https://github.com/nithishsrirams" target="_blank" rel="noopener" aria-label="GitHub" data-icon="github"></a>
+          <a class="btn btn-ghost icon-only" href="https://www.linkedin.com/in/nithishsriram" target="_blank" rel="noopener" aria-label="LinkedIn" data-icon="linkedin"></a>
+        </div>
+      </div>
+
+      <!-- the core: one diffusion process, three domains -->
+      <div class="core reveal" id="core">
+        <div class="hud-frame"><i></i><i></i><i></i><i></i></div>
+        <div class="core-title mono">DIFFUSION MODELS · ONE METHOD, THREE DOMAINS</div>
+        <div class="core-top mono">
+          <span id="coreMode">c = quantum</span>
+          <span id="coreName" class="core-name">QUANTUM</span>
+        </div>
+        <canvas id="coreCanvas" aria-label="Particles start as random noise and are denoised into a sample: a molecule for quantum, an image for computer vision, and a race track with a racing line for autonomous racing"></canvas>
+        <div class="core-bottom mono">
+          <span id="coreDesc">sampling a molecular graph</span>
+          <span id="coreStat"></span>
+        </div>
+        <div class="core-tabs" role="tablist">
+          <button data-mode="0" class="t-q on"><i></i>Quantum</button>
+          <button data-mode="1" class="t-cv"><i></i>Computer Vision</button>
+          <button data-mode="2" class="t-race"><i></i>Auto Racing</button>
+        </div>
+        <button class="core-open mono" id="coreOpen">Open this project ▸</button>
+      </div>
+
+      <div class="stats reveal">
+        <div><b data-count="2" data-suffix="+">0</b><span>years building production data &amp; ML</span></div>
+        <div><b data-count="10" data-suffix="M">0</b><span>records in a recommender I evaluate</span></div>
+        <div><b data-count="15" data-suffix="K">0</b><span>validated quantum samples (from 5K)</span></div>
+        <div><b data-count="92" data-suffix="%">0</b><span>RAG faithfulness (from 78%)</span></div>
+      </div>
+      <div class="floor" aria-hidden="true"></div>
+    </section>
+
+    <!-- ================= PIPELINE MAP ================= -->
+    <section id="pipeline" class="pipeline">
+      <div class="hud-tag reveal">HOW TO READ THIS SITE</div>
+      <h2 class="reveal">This site runs like a data pipeline.<br /><span class="dim">Each stage is one part of who I am.</span></h2>
+      <ol class="pmap reveal">
+        <li><a href="#ingest"><span class="pm-num">01</span><b>Ingest</b><em>Raw inputs → my background</em></a></li>
+        <li><a href="#validate"><span class="pm-num">02</span><b>Validate</b><em>Quality checks → my core craft</em></a></li>
+        <li><a href="#explore"><span class="pm-num">03</span><b>Explore</b><em>Feature space → my skills, with evidence</em></a></li>
+        <li><a href="#model"><span class="pm-num">04</span><b>Model</b><em>Training runs → my experience</em></a></li>
+        <li><a href="#evaluate"><span class="pm-num">05</span><b>Evaluate</b><em>Measured results → my projects</em></a></li>
+        <li><a href="#deploy"><span class="pm-num">06</span><b>Deploy</b><em>In production → what I'm doing now</em></a></li>
+      </ol>
+    </section>
+
+    <!-- ================= 01 INGEST ================= -->
+    <section id="ingest" class="stage">
+      <header class="stage-head reveal">
+        <span class="stage-num">01</span>
+        <div><div class="hud-tag">STAGE.INGEST()</div><h2>Ingest</h2></div>
+      </header>
+      <p class="stage-why reveal"><span class="mono">// in a pipeline:</span> ingest is where raw data enters. <span class="mono">// here:</span> the background everything else is built on. <b>Click through my timeline.</b></p>
+
+      <div class="journey reveal" id="journey">
+        <div class="j-track" role="tablist" aria-label="Career timeline"></div>
+        <div class="panel j-detail" id="jDetail" aria-live="polite"></div>
+      </div>
+      <button class="ask-inline reveal" data-ask="Who are you?"><span data-icon="spark"></span>Ask the bot: “Who are you?”</button>
+    </section>
+
+    <!-- ================= 02 VALIDATE ================= -->
+    <section id="validate" class="stage">
+      <header class="stage-head reveal">
+        <span class="stage-num">02</span>
+        <div><div class="hud-tag">STAGE.VALIDATE()</div><h2>Validate &amp; Clean</h2></div>
+      </header>
+      <p class="stage-why reveal"><span class="mono">// in a pipeline:</span> bad data is caught before it reaches a model. <span class="mono">// here:</span> my core craft. A model is only as good as its ground truth. <b>Try it on a messy batch.</b></p>
+
+      <div class="vdemo reveal">
+        <div class="panel vtable-wrap">
+          <div class="code-bar"><i></i><i></i><i></i><span>incoming_batch.csv</span><span class="demo-tag">demo data</span></div>
+          <table class="vtable mono" id="vtable">
+            <thead><tr><th>sample_id</th><th>n_atoms</th><th>energy</th><th>source</th><th>status</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="vfoot">
+            <button class="btn btn-ask sm" id="vRun"><span data-icon="play"></span>Run validation</button>
+            <span class="mono vscore" id="vScore">rows passing: —</span>
+          </div>
+        </div>
+        <div class="panel vlog-wrap">
+          <div class="code-bar"><i></i><i></i><i></i><span>validate.log</span></div>
+          <ul class="vlog mono" id="vlog"><li class="dim">waiting for batch… press “Run validation”</li></ul>
+        </div>
+      </div>
+
+      <h3 class="sub-head reveal">Where I do this for real</h3>
+      <div class="evidence">
+        <article class="panel ev reveal" style="--dc: var(--med)">
+          <span class="ev-where mono">IBM · PFIZER</span>
+          <h4>Clinical-trial data</h4>
+          <p>Onboarded, normalized and validated privacy-sensitive clinical-trial data from SAP BW and DB2.</p>
+          <div class="ev-kpi"><b>−60%</b> data prep time</div>
+        </article>
+        <article class="panel ev reveal" style="--dc: var(--q)">
+          <span class="ev-where mono">UNCHARTED LAB</span>
+          <h4>Quantum ground truth</h4>
+          <p>Automated checks on configurations, metadata and energy values for a graph-dataset pipeline.</p>
+          <div class="ev-kpi"><b>20% → 5%</b> failures · <b>5K → 15K</b> samples</div>
+        </article>
+        <article class="panel ev reveal" style="--dc: var(--cv)">
+          <span class="ev-where mono">PROJECT 990</span>
+          <h4>Production monitoring</h4>
+          <p>YData Profiling, LLM-assisted triage and anomaly detection on 130K+ records.</p>
+          <div class="ev-kpi"><b>days → hours</b> root cause · <b>15</b> critical cases caught</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= 03 EXPLORE ================= -->
+    <section id="explore" class="stage">
+      <header class="stage-head reveal">
+        <span class="stage-num">03</span>
+        <div><div class="hud-tag">STAGE.EXPLORE()</div><h2>Explore</h2></div>
+      </header>
+      <p class="stage-why reveal"><span class="mono">// in a pipeline:</span> exploration shows which features carry signal. <span class="mono">// here:</span> my skills, and the evidence behind each one. <b>Pick a skill to see where I used it.</b></p>
+
+      <div class="skx reveal">
+        <div class="skx-list" id="skxList"></div>
+        <div class="panel skx-detail" id="skxDetail" aria-live="polite"></div>
+      </div>
+      <button class="ask-inline reveal" data-ask="What are your skills?"><span data-icon="spark"></span>Ask the bot: “What are your skills?”</button>
+    </section>
+
+    <!-- ================= 04 MODEL ================= -->
+    <section id="model" class="stage">
+      <header class="stage-head reveal">
+        <span class="stage-num">04</span>
+        <div><div class="hud-tag">STAGE.MODEL()</div><h2>Model</h2></div>
+      </header>
+      <p class="stage-why reveal"><span class="mono">// in a pipeline:</span> models are trained, one run at a time. <span class="mono">// here:</span> my experience. Each role is a training run, newest first.</p>
+
+      <div class="runs">
+        <article class="panel run reveal" style="--dc: var(--cv)">
+          <div class="run-meta"><span class="run-id mono">RUN_03</span><span class="status live mono">● RUNNING</span><span class="mono dim">MAR 2026 – PRESENT</span></div>
+          <h3>Data Scientist <span class="dim">· Project 990 Inc., Bloomington, IN</span></h3>
+          <p class="note mono">promoted from volunteer</p>
+          <ul>
+            <li>Automated data validation with YData Profiling and LLM-assisted triage. Root-cause analysis went from <b>days to hours</b>.</li>
+            <li>Anomaly detection across <b>130K+ records</b>: <b>15%</b> fewer false positives, <b>15 critical cases</b> caught.</li>
+            <li>Redesigned ingestion with Delta Lake checkpointing for <b>exactly-once</b>, reproducible loads.</li>
+            <li>Defined <b>precision@10</b> for a recommender on <b>10M records</b> (Linux HPC): <b>0.42 → 0.61</b>.</li>
+          </ul>
+          <div class="tags"><span>YData Profiling</span><span>Delta Lake</span><span>Linux HPC</span><span>Metric Design</span></div>
+        </article>
+
+        <article class="panel run reveal" style="--dc: var(--q)">
+          <div class="run-meta"><span class="run-id mono">RUN_02</span><span class="status mono c-q">✓ COMPLETED</span><span class="mono dim">MAY 2026 – NOV 2026</span></div>
+          <h3>Research Quantum Data Intern <span class="dim">· Uncharted Lab, Indiana University</span></h3>
+          <ul>
+            <li>Ground truth: a graph-dataset pipeline that took training data from <b>5K to 15K</b>, with failures down from <b>20% to 5%</b>.</li>
+            <li>Synthetic data with <b>conditional diffusion models</b>: 1,000 samples per run, <b>80% valid</b>. Auditing with A/B tests and embedding scoring raised top-5 accuracy from <b>64% to 83%</b>.</li>
+            <li>PyTorch <b>GNNs</b>: MAE <b>0.31 → 0.12</b>, recall <b>71% → 89%</b> on held-out data.</li>
+          </ul>
+          <div class="tags"><span>PyTorch</span><span>GNNs</span><span>Diffusion</span><span>A/B Testing</span></div>
+        </article>
+
+        <article class="panel run reveal" style="--dc: var(--med)">
+          <div class="run-meta"><span class="run-id mono">RUN_01</span><span class="status mono c-med">✓ COMPLETED</span><span class="mono dim">JAN 2023 – JUL 2025</span></div>
+          <h3>Data Engineer <span class="dim">· IBM (Pfizer, Vision Service Plan), Hyderabad</span></h3>
+          <ul>
+            <li>Production pipelines in Python, SQL and PySpark (AWS Glue, Snowflake) for <b>privacy-sensitive clinical-trial data</b> at Pfizer. Data prep time went down <b>60%</b>.</li>
+            <li><b>Fine-tuned foundation models</b> on IBM watsonx.ai for medical clients, and built the evaluation pipelines that scored them before delivery.</li>
+            <li>Productionized ML pipelines at <b>99% reliability</b>, containerized with Docker.</li>
+            <li>Led the migration of <b>600+ tables</b> from DB2 to AWS and Snowflake. Redesigning <b>80+ ETL workflows</b> made queries <b>40% faster</b> and saved <b>$2.5M</b>.</li>
+            <li>Junior team lead: ran code reviews and onboarded new engineers.</li>
+          </ul>
+          <div class="tags"><span>PySpark</span><span>Snowflake</span><span>AWS Glue</span><span>watsonx.ai</span><span>Docker</span></div>
+        </article>
+      </div>
+      <button class="ask-inline reveal" data-ask="What did you do at IBM?"><span data-icon="spark"></span>Ask the bot: “What did you do at IBM?”</button>
+    </section>
+
+    <!-- ================= 05 EVALUATE ================= -->
+    <section id="evaluate" class="stage">
+      <header class="stage-head reveal">
+        <span class="stage-num">05</span>
+        <div><div class="hud-tag">STAGE.EVALUATE()</div><h2>Evaluate</h2></div>
+      </header>
+      <p class="stage-why reveal"><span class="mono">// in a pipeline:</span> models are judged on held-out data. <span class="mono">// here:</span> my projects, and what they measurably achieved. <b>Open any project for the full story, images and graphs.</b></p>
+
+      <h3 class="sub-head reveal">Diffusion models across domains</h3>
+      <div class="projects three">
+        <button class="panel proj reveal" data-project="diffusion" style="--dc: var(--q)">
+          <span class="proj-idx mono">DIFFUSION · QUANTUM</span>
+          <h3>Conditional Diffusion for Quantum Data</h3>
+          <p>Generating synthetic samples of quantum systems, then auditing them with A/B tests and embedding scores.</p>
+          <div class="proj-kpis mono"><span><b>80%</b> valid</span><span><b>64→83%</b> top-5</span></div>
+          <span class="proj-open mono">OPEN PROJECT <i>▸</i></span>
+        </button>
+        <button class="panel proj reveal" data-project="diffusion-cv" style="--dc: var(--cv)">
+          <span class="proj-idx mono">DIFFUSION · COMPUTER VISION</span>
+          <h3>Diffusion Models for Computer Vision</h3>
+          <p>Applying the same generative approach to visual data.</p>
+          <div class="proj-kpis mono"><span class="wip">write-up in progress</span></div>
+          <span class="proj-open mono">OPEN PROJECT <i>▸</i></span>
+        </button>
+        <button class="panel proj reveal" data-project="diffusion-racing" style="--dc: var(--race)">
+          <span class="proj-idx mono">DIFFUSION · AUTONOMOUS RACING</span>
+          <h3>Diffusion Models for Autonomous Racing</h3>
+          <p>Applying generative modeling to driving and racing data.</p>
+          <div class="proj-kpis mono"><span class="wip">write-up in progress</span></div>
+          <span class="proj-open mono">OPEN PROJECT <i>▸</i></span>
+        </button>
+      </div>
+
+      <h3 class="sub-head reveal">More projects</h3>
+      <div class="projects three">
+        <button class="panel proj reveal" data-project="recovery" style="--dc: var(--med)">
+          <span class="proj-idx mono">LLM EVALUATION · MEDICAL</span>
+          <h3>Recovery Engine</h3>
+          <p>A medical RAG system that checks its own answers: LLM-as-judge, MCP drug-name verification and a BERT router.</p>
+          <div class="proj-kpis mono"><span><b>78→92%</b> faithful</span><span><b>−35%</b> tokens</span></div>
+          <span class="proj-open mono">OPEN PROJECT <i>▸</i></span>
+        </button>
+        <button class="panel proj reveal" data-project="quantum" style="--dc: var(--q)">
+          <span class="proj-idx mono">GROUND TRUTH · QUANTUM</span>
+          <h3>Quantum Ground-Truth Pipeline</h3>
+          <p>Validated graph datasets of quantum systems, and the PyTorch GNNs trained on them.</p>
+          <div class="proj-kpis mono"><span><b>5K→15K</b> samples</span><span><b>0.31→0.12</b> MAE</span></div>
+          <span class="proj-open mono">OPEN PROJECT <i>▸</i></span>
+        </button>
+        <button class="panel proj reveal" data-project="ml" style="--dc: var(--cv)">
+          <span class="proj-idx mono">PRODUCTION ML</span>
+          <h3>Recommender &amp; Anomaly Detection</h3>
+          <p>Production ML on 10M records, with a metric I defined and a validation layer around it.</p>
+          <div class="proj-kpis mono"><span><b>0.42→0.61</b> P@10</span><span><b>130K+</b> monitored</span></div>
+          <span class="proj-open mono">OPEN PROJECT <i>▸</i></span>
+        </button>
+      </div>
+
+      <h3 class="sub-head reveal">Engineering &amp; course projects · public repos</h3>
+      <div class="projects three">
+        <button class="panel proj reveal" data-project="matxtract" style="--dc: var(--cv)">
+          <span class="proj-idx mono">HPC · GPU · CUDA</span>
+          <h3>MatXtract GPU Benchmarking</h3>
+          <p>Benchmarked and profiled a CUDA sparse-matrix library on an RTX 4050: 10 matrices, 3 modes, 90 runs, 20 Nsight traces.</p>
+          <div class="proj-kpis mono"><span><b>1.43×</b> best speedup</span><span><b>0</b> failed runs</span></div>
+          <span class="proj-open mono">OPEN PROJECT <i>▸</i></span>
+        </button>
+        <button class="panel proj reveal" data-project="compression" style="--dc: var(--df)">
+          <span class="proj-idx mono">COMPUTER VISION · HACKATHON</span>
+          <h3>Neural Compression Pipeline</h3>
+          <p>Noisy scanned image → median filter + DnCNN → OCR CNN → lossless adaptive Huffman, as two FastAPI services.</p>
+          <div class="proj-kpis mono"><span><b>99.1%</b> OCR</span><span><b>+8.4 dB</b> PSNR</span></div>
+          <span class="proj-open mono">OPEN PROJECT <i>▸</i></span>
+        </button>
+        <button class="panel proj reveal" data-project="cricket" style="--dc: var(--med)">
+          <span class="proj-idx mono">DATA ENGINEERING · TEAM</span>
+          <h3>IPL Cricket Analytics</h3>
+          <p>A 3NF MySQL database for 12 IPL seasons, with a Flask API and React dashboard. Constraints and triggers block bad data.</p>
+          <div class="proj-kpis mono"><span><b>8</b> tables</span><span><b>12</b> seasons</span></div>
+          <span class="proj-open mono">OPEN PROJECT <i>▸</i></span>
+        </button>
+      </div>
+
+      <div class="panel metrics reveal" aria-label="Baseline versus final results">
+        <div class="metrics-head"><h3>Baseline → final</h3><div class="legend mono"><span class="lg base"></span>BASELINE <span class="lg fin"></span>FINAL</div></div>
+        <div class="metrics-grid">
+          <div class="metric" style="--dc: var(--med)" data-base="78" data-final="92" data-max="100" data-unit="%"><span class="m-name">RAG answer faithfulness</span><span class="m-src">Recovery Engine</span></div>
+          <div class="metric" style="--dc: var(--q)" data-base="71" data-final="89" data-max="100" data-unit="%"><span class="m-name">GNN recall</span><span class="m-src">Uncharted Lab</span></div>
+          <div class="metric" style="--dc: var(--df)" data-base="64" data-final="83" data-max="100" data-unit="%"><span class="m-name">Synthetic data top-5 accuracy</span><span class="m-src">Diffusion · quantum</span></div>
+          <div class="metric" style="--dc: var(--cv)" data-base="0.42" data-final="0.61" data-max="1" data-unit=""><span class="m-name">Recommender precision@10</span><span class="m-src">Project 990</span></div>
+          <div class="metric lower" style="--dc: var(--q)" data-base="0.31" data-final="0.12" data-max="0.35" data-unit=""><span class="m-name">GNN MAE <em>(lower is better)</em></span><span class="m-src">Uncharted Lab</span></div>
+          <div class="metric lower" style="--dc: var(--q)" data-base="20" data-final="5" data-max="25" data-unit="%"><span class="m-name">Pipeline failure rate <em>(lower is better)</em></span><span class="m-src">Uncharted Lab</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 06 DEPLOY ================= -->
+    <section id="deploy" class="stage">
+      <header class="stage-head reveal">
+        <span class="stage-num">06</span>
+        <div><div class="hud-tag">STAGE.DEPLOY()</div><h2>Deploy &amp; Monitor</h2></div>
+      </header>
+      <p class="stage-why reveal"><span class="mono">// in a pipeline:</span> deploy is what's live in production right now. <span class="mono">// here:</span> what I'm doing today, and where I'm heading next.</p>
+
+      <div class="prod reveal">
+        <div class="panel svc" style="--dc: var(--med)">
+          <div class="svc-head mono"><span class="svc-state live">● LIVE</span><span class="dim">since Mar 2026</span></div>
+          <h3>Data Scientist · Project 990</h3>
+          <p>Running data validation, anomaly detection and recommender evaluation in production.</p>
+        </div>
+        <div class="panel svc" style="--dc: var(--q)">
+          <div class="svc-head mono"><span class="svc-state">◐ IN PROGRESS</span><span class="dim">grad May 2027</span></div>
+          <h3>M.S. Data Science · IU Bloomington</h3>
+          <p>GPA 3.95 / 4.00.</p>
+          <div class="svc-bar"><span style="--w: 98.75%"></span></div>
+        </div>
+        <div class="panel svc" style="--dc: var(--race)">
+          <div class="svc-head mono"><span class="svc-state open">◎ OPEN</span><span class="dim">next deployment</span></div>
+          <h3>Looking for my next role</h3>
+          <p>Data Science or ML Engineering, especially data quality, evaluation and generative models.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-head reveal">Monitoring · credentials</h3>
+      <div class="awards reveal">
+        <div class="panel award"><span data-icon="award"></span><div><b>AWS Certified Cloud Practitioner</b><span>Certification</span></div></div>
+        <div class="panel award"><span data-icon="award"></span><div><b>Developer of the Year</b><span>Consumer Products &amp; Goods sector, IBM</span></div></div>
+        <div class="panel award"><span data-icon="award"></span><div><b>Innoquest</b><span>Runner-up</span></div></div>
+      </div>
+
+      <div class="panel deploy-card reveal">
+        <div class="hud-frame"><i></i><i></i><i></i><i></i></div>
+        <div class="hud-tag">$ deploy --target=your-team<span class="caret"></span></div>
+        <h3>Let's talk</h3>
+        <p>Ask the bot anything about my work, or reach me directly.</p>
+        <div class="cta">
+          <button class="btn btn-ask" data-ask><span class="spark" data-icon="spark"></span>Ask about me</button>
+          <a class="btn btn-ghost" href="mailto:anushsriram09@gmail.com"><span data-icon="mail"></span>Email</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/nithishsriram" target="_blank" rel="noopener"><span data-icon="linkedin"></span>LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/nithishsrirams" target="_blank" rel="noopener"><span data-icon="github"></span>GitHub</a>
+          <a class="btn btn-ghost" href="assets/resume.pdf" target="_blank" rel="noopener"><span data-icon="file"></span>Resume</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot mono">
+      <span>© 2026 NITHISH SRIRAM SRINIVASAN</span>
+      <span class="dim">PIPELINE STATUS: <b class="c-med">HEALTHY</b></span>
+    </footer>
+  </main>
+
+  <button class="fab" data-ask aria-label="Ask about me"><span data-icon="spark"></span><span>Ask about me</span></button>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Chat with Nithish's portfolio bot">
+    <div class="drawer-head">
+      <div class="who">
+        <span class="brand-mark">NS</span>
+        <div><b>ASK ABOUT NITHISH</b><span class="mono dim"><i class="live-dot"></i>answers from my resume</span></div>
+      </div>
+      <div class="drawer-actions">
+        <a href="chat.html" target="_blank" rel="noopener" aria-label="Open chat in a new tab" title="Open in new tab" data-icon="expand"></a>
+        <button id="drawerClose" aria-label="Close chat" data-icon="close"></button>
+      </div>
+    </div>
+    <iframe id="chatFrame" title="Portfolio chatbot"></iframe>
+  </aside>
+
+  <script src="projects.js"></script>
+  <script src="portfolio.js"></script>
+</body>
+</html>

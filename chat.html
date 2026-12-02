@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ask Nithish · Chat</title>
+  <meta name="description" content="Chat with Nithish Sriram Srinivasan's portfolio. Ask about data science, quantum research, medical AI, projects and skills." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="chat.css" />
+  <link rel="stylesheet" href="projects.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="who">
+        <a href="index.html" class="back" aria-label="Back to portfolio" title="Back to portfolio" data-icon="back"></a>
+        <div class="avatar">NS</div>
+        <div>
+          <div class="name">Nithish Sriram Srinivasan</div>
+          <div class="role"><span class="dot"></span>Medical · Quantum · ML · Diffusion</div>
+        </div>
+      </div>
+      <nav class="top-links">
+        <a href="https://github.com/nithishsrirams" target="_blank" rel="noopener" aria-label="GitHub" data-icon="github"></a>
+        <a href="https://www.linkedin.com/in/nithishsriram" target="_blank" rel="noopener" aria-label="LinkedIn" data-icon="linkedin"></a>
+        <a href="assets/resume.pdf" target="_blank" rel="noopener" aria-label="Resume" data-icon="file"></a>
+        <button id="themeToggle" aria-label="Toggle theme" data-icon="moon"></button>
+      </nav>
+    </header>
+
+    <main id="chat" class="chat" aria-live="polite">
+      <section id="hero" class="hero">
+        <div class="hero-avatar">NS</div>
+        <div class="mono-tag">&gt; query(candidate="nithish")</div>
+        <h1>ASK ME ANYTHING</h1>
+        <p>I'm a data scientist working across medical AI, quantum data, machine learning and diffusion models. Ask about my work, and project links open a full breakdown.</p>
+        <div id="starters" class="chips"></div>
+      </section>
+    </main>
+
+    <footer class="composer">
+      <form id="form" autocomplete="off">
+        <span class="prompt">&gt;</span>
+        <input id="input" type="text" placeholder="Ask about my experience, quantum research, medical AI…" aria-label="Your question" />
+        <button type="submit" id="send" aria-label="Send" data-icon="send"></button>
+      </form>
+      <div class="hint">Answers come from my resume. Try “What did you do at IBM?”</div>
+    </footer>
+  </div>
+
+  <script src="projects.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
