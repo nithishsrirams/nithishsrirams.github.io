@@ -162,3 +162,5 @@ html.pm-lock, html.pm-lock body { overflow: hidden; }
 .pc.mini .pc-row.single { margin-bottom: 4px; }
 .pc.mini .pc-bars i { height: 6px; }
 @media (prefers-reduced-motion: reduce) { .pc-bars i { animation: none; } }
+.pc-row.worse .b1 { background: rgba(255, 120, 120, .55); box-shadow: none; }
+.pc-row.worse .pc-v b, .pc-row.worse .pc-v em { color: #ff8a8a; }

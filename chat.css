@@ -244,3 +244,5 @@ body.embed { background: var(--bg); }
 
 /* site is dark-only in the futuristic theme */
 #themeToggle { display: none; }
+
+.bubble .muted { color: var(--muted); font-size: 13px; }

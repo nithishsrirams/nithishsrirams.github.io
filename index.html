@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="portfolio.css" />
-  <link rel="stylesheet" href="projects.css" />
+  <link rel="stylesheet" href="portfolio.css?v=20261214" />
+  <link rel="stylesheet" href="projects.css?v=20261214" />
 </head>
 <body>
   <div class="boot" id="boot" aria-hidden="true">
@@ -35,6 +35,7 @@
       <a href="#model"><i>04</i>Model</a>
       <a href="#evaluate"><i>05</i>Evaluate</a>
       <a href="#deploy"><i>06</i>Deploy</a>
+      <a href="#achievements"><i>★</i>Achievements</a>
     </nav>
     <button class="btn btn-ask sm" data-ask><span class="spark" data-icon="spark"></span>Ask about me</button>
   </header>
@@ -254,6 +255,31 @@
       </header>
       <p class="stage-why reveal"><span class="mono">// in a pipeline:</span> models are judged on held-out data. <span class="mono">// here:</span> my projects, and what they measurably achieved. <b>Open any project for the full story, images and graphs.</b></p>
 
+      <h3 class="sub-head reveal">Featured repositories</h3>
+      <div class="projects three">
+        <button class="panel proj reveal" data-project="alzhrag" style="--dc: var(--med)">
+          <span class="proj-idx mono">MEDICAL AI · RAG · KNOWLEDGE GRAPH</span>
+          <h3>AlzhRAG</h3>
+          <p>Ontology-guided RAG over 2023 Alzheimer's research: MedCPT retrieval, a 32K-concept knowledge graph, and a cited answer for every question.</p>
+          <div class="proj-kpis mono"><span><b>70.6→79.1%</b> correct</span><span><b>98.2%</b> citations faithful</span></div>
+          <span class="proj-open mono">OPEN PROJECT · LIVE DEMO <i>▸</i></span>
+        </button>
+        <button class="panel proj reveal" data-project="matxtract" style="--dc: var(--cv)">
+          <span class="proj-idx mono">HPC · GPU · CUDA</span>
+          <h3>MatXtract GPU Benchmarking</h3>
+          <p>Benchmarked and profiled a CUDA sparse-matrix library on an RTX 4050: 10 matrices, 3 modes, 90 runs, 20 Nsight traces.</p>
+          <div class="proj-kpis mono"><span><b>1.43×</b> best speedup</span><span><b>0</b> failed runs</span></div>
+          <span class="proj-open mono">OPEN PROJECT <i>▸</i></span>
+        </button>
+        <button class="panel proj reveal" data-project="freshq" style="--dc: var(--race)">
+          <span class="proj-idx mono">COMPUTER VISION · PRODUCT</span>
+          <h3>FreshQ</h3>
+          <p>A fridge camera that infers in/out from motion, suggests labels with a vision transformer, and learns your items from confirmed captures.</p>
+          <div class="proj-kpis mono"><span><b>ViT</b> few-shot labels</span><span><b>0</b> packages to run</span></div>
+          <span class="proj-open mono">OPEN PROJECT <i>▸</i></span>
+        </button>
+      </div>
+
       <h3 class="sub-head reveal">Diffusion models across domains</h3>
       <div class="projects three">
         <button class="panel proj reveal" data-project="diffusion" style="--dc: var(--q)">
@@ -304,15 +330,8 @@
         </button>
       </div>
 
-      <h3 class="sub-head reveal">Engineering &amp; course projects · public repos</h3>
+      <h3 class="sub-head reveal">More engineering &amp; course projects</h3>
       <div class="projects three">
-        <button class="panel proj reveal" data-project="matxtract" style="--dc: var(--cv)">
-          <span class="proj-idx mono">HPC · GPU · CUDA</span>
-          <h3>MatXtract GPU Benchmarking</h3>
-          <p>Benchmarked and profiled a CUDA sparse-matrix library on an RTX 4050: 10 matrices, 3 modes, 90 runs, 20 Nsight traces.</p>
-          <div class="proj-kpis mono"><span><b>1.43×</b> best speedup</span><span><b>0</b> failed runs</span></div>
-          <span class="proj-open mono">OPEN PROJECT <i>▸</i></span>
-        </button>
         <button class="panel proj reveal" data-project="compression" style="--dc: var(--df)">
           <span class="proj-idx mono">COMPUTER VISION · HACKATHON</span>
           <h3>Neural Compression Pipeline</h3>
@@ -342,6 +361,39 @@
       </div>
     </section>
 
+    <!-- ================= ACHIEVEMENTS ================= -->
+    <section id="achievements" class="achievements">
+      <div class="hud-tag reveal">ACHIEVEMENTS · VALIDATED BY OTHERS</div>
+      <h2 class="reveal">Certifications &amp; awards</h2>
+      <div class="ach-grid">
+        <article class="panel ach reveal" style="--dc: var(--race)">
+          <span class="ach-kind mono">CERTIFICATION</span>
+          <div class="ach-badge" data-icon="cert"></div>
+          <h3>AWS Certified Cloud Practitioner</h3>
+          <p>Amazon Web Services</p>
+        </article>
+        <article class="panel ach reveal" style="--dc: var(--cv)">
+          <span class="ach-kind mono">CERTIFICATION</span>
+          <div class="ach-badge" data-icon="cert"></div>
+          <h3>SAP Certified Data Engineer</h3>
+          <p>SAP</p>
+        </article>
+        <article class="panel ach reveal" style="--dc: var(--df)">
+          <span class="ach-kind mono">AWARD · 2025</span>
+          <div class="ach-badge" data-icon="trophy"></div>
+          <h3>Innoquest Winner</h3>
+          <p>2025</p>
+        </article>
+        <article class="panel ach reveal" style="--dc: var(--med)">
+          <span class="ach-kind mono">AWARD · IBM</span>
+          <div class="ach-badge" data-icon="trophy"></div>
+          <h3>Developer of the Year</h3>
+          <p>Consumer Products &amp; Goods sector, IBM</p>
+        </article>
+      </div>
+      <button class="ask-inline reveal" data-ask="What certifications do you have?"><span data-icon="spark"></span>Ask the bot: “What certifications do you have?”</button>
+    </section>
+
     <!-- ================= 06 DEPLOY ================= -->
     <section id="deploy" class="stage">
       <header class="stage-head reveal">
@@ -367,13 +419,6 @@
           <h3>Looking for my next role</h3>
           <p>Data Science or ML Engineering, especially data quality, evaluation and generative models.</p>
         </div>
-      </div>
-
-      <h3 class="sub-head reveal">Monitoring · credentials</h3>
-      <div class="awards reveal">
-        <div class="panel award"><span data-icon="award"></span><div><b>AWS Certified Cloud Practitioner</b><span>Certification</span></div></div>
-        <div class="panel award"><span data-icon="award"></span><div><b>Developer of the Year</b><span>Consumer Products &amp; Goods sector, IBM</span></div></div>
-        <div class="panel award"><span data-icon="award"></span><div><b>Innoquest</b><span>Runner-up</span></div></div>
       </div>
 
       <div class="panel deploy-card reveal">
@@ -414,7 +459,8 @@
     <iframe id="chatFrame" title="Portfolio chatbot"></iframe>
   </aside>
 
-  <script src="projects.js"></script>
-  <script src="portfolio.js"></script>
+  <script src="profile.js?v=20261214"></script>
+  <script src="projects.js?v=20261214"></script>
+  <script src="portfolio.js?v=20261214"></script>
 </body>
 </html>

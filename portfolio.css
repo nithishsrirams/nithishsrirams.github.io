@@ -616,3 +616,17 @@ section { position: relative; }
 .projects:not(.three) .proj-thumb { margin: -26px -26px 16px; }
 .proj-thumb.pending { display: grid; place-items: center; background: repeating-linear-gradient(135deg, rgba(160, 175, 255, .04) 0 10px, transparent 10px 20px), rgba(6, 8, 18, .85); }
 .proj-thumb.pending span { font-size: 10.5px; letter-spacing: .14em; color: var(--dim); border: 1px dashed var(--line-2); padding: 6px 10px; }
+
+/* ---------- achievements ---------- */
+.achievements { padding: 110px 0 30px; }
+.achievements h2 { font: 700 clamp(28px, 4vw, 44px)/1 var(--display); margin: 0 0 30px; letter-spacing: .03em; text-transform: uppercase; }
+.ach-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.ach { padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 6px; }
+.ach-kind { font-size: 11px; letter-spacing: .14em; color: var(--dc); }
+.ach-badge { width: 56px; height: 56px; display: grid; place-items: center; margin: 10px 0 8px; color: var(--dc); border: 1px solid color-mix(in srgb, var(--dc) 45%, transparent); background: color-mix(in srgb, var(--dc) 9%, transparent); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--dc) 50%, transparent)); }
+.ach h3 { font: 600 18px/1.3 var(--head); margin: 0; }
+.ach p { margin: 0; color: var(--dim); font-size: 14px; }
+.ach:hover { border-color: var(--dc); transform: translateY(-3px); }
+@media (max-width: 960px) { .ach-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .ach-grid { grid-template-columns: 1fr; } .achievements { padding-top: 80px; } }
+.proj-thumb img.fit-contain { object-fit: contain; object-position: center; padding: 22px 28px; }

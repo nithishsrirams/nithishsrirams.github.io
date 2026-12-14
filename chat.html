@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="chat.css" />
-  <link rel="stylesheet" href="projects.css" />
+  <link rel="stylesheet" href="chat.css?v=20261214" />
+  <link rel="stylesheet" href="projects.css?v=20261214" />
 </head>
 <body>
   <div class="app">
@@ -20,7 +20,7 @@
         <div class="avatar">NS</div>
         <div>
           <div class="name">Nithish Sriram Srinivasan</div>
-          <div class="role"><span class="dot"></span>Medical · Quantum · ML · Diffusion</div>
+          <div class="role"><span class="dot"></span>Data Scientist · ML Engineer</div>
         </div>
       </div>
       <nav class="top-links">
@@ -44,15 +44,17 @@
     <footer class="composer">
       <form id="form" autocomplete="off">
         <span class="prompt">&gt;</span>
-        <input id="input" type="text" placeholder="Ask about my experience, quantum research, medical AI…" aria-label="Your question" />
+        <input id="input" type="text" placeholder="Ask for a summary, a project, skills, certifications…" aria-label="Your question" />
         <button type="submit" id="send" aria-label="Send" data-icon="send"></button>
       </form>
-      <div class="hint">Answers come from my resume. Try “What did you do at IBM?”</div>
+      <div class="hint">Answers come from my resume and projects. Try “Summarize your profile”.</div>
     </footer>
   </div>
 
-  <script src="projects.js"></script>
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="profile.js?v=20261214"></script>
+  <script src="projects.js?v=20261214"></script>
+  <script src="bot.js?v=20261214"></script>
+  <script src="data.js?v=20261214"></script>
+  <script src="app.js?v=20261214"></script>
 </body>
 </html>

@@ -13,6 +13,7 @@ const CONTACT_EMAIL = "anushsriram09@gmail.com";
 const PROJECTS = [
   {
     id: "recovery",
+    aliases: ["recovery engine", "recovery", "medicalengine", "medical engine", "medical rag", "drug verification"],
     charts: [
       { type: "ba", title: "Before → after", unit: "%", rows: [["Answer faithfulness", 78, 92, 100], ["LLM token cost (relative)", 100, 65, 100, true]] },
       { type: "bars", title: "BERT router quality", unit: "", max: 1, rows: [["Router F1", 0.91]] },
@@ -52,6 +53,7 @@ const PROJECTS = [
   },
   {
     id: "quantum",
+    aliases: ["quantum pipeline", "ground truth pipeline", "ground-truth pipeline", "graph dataset", "gnn project"],
     charts: [
       { type: "ba", title: "Dataset: before → after", rows: [["Training samples (K)", 5, 15, 16, false, "K"], ["Pipeline failures (%)", 20, 5, 25, true, "%"]] },
       { type: "ba", title: "GNN on held-out data", rows: [["MAE", 0.31, 0.12, 0.35, true, ""], ["Recall (%)", 71, 89, 100, false, "%"]] },
@@ -69,7 +71,7 @@ const PROJECTS = [
       approach: [
         ["Graph-dataset builder", "converts each configuration into a graph sample"],
         ["Automated validation", "checks configurations, metadata and energy values before anything enters the training set"],
-        ["GNN training", "PyTorch GNNs on Linux HPC, evaluated on held-out data"],
+        ["GNN training", "PyTorch GNNs evaluated on held-out data"],
       ],
       results: [
         ["Training samples", "5K", "15K"],
@@ -77,7 +79,7 @@ const PROJECTS = [
         ["GNN MAE", "0.31", "0.12"],
         ["GNN recall", "71%", "89%"],
       ],
-      stack: ["Python", "PyTorch", "GNNs", "Linux HPC", "Data Validation"],
+      stack: ["Python", "PyTorch", "GNNs", "Data Validation"],
     },
     why: {
       lead: "Ground truth sets the ceiling for every model trained on it.",
@@ -90,6 +92,7 @@ const PROJECTS = [
   },
   {
     id: "ml",
+    aliases: ["recommender", "recommendation system", "anomaly detection", "project 990 ml", "precision@10"],
     charts: [
       { type: "ba", title: "Recommender · precision@10", rows: [["Precision@10", 0.42, 0.61, 1, false, ""]] },
       { type: "ba", title: "Anomaly detection", rows: [["False positives (relative)", 100, 85, 100, true, "%"]] },
@@ -116,7 +119,7 @@ const PROJECTS = [
         ["Root-cause analysis", "days", "hours"],
         ["Critical cases caught", "", "15"],
       ],
-      stack: ["Python", "PySpark", "Delta Lake", "YData Profiling", "Linux HPC"],
+      stack: ["Python", "Delta Lake", "YData Profiling", "Linux HPC", "Metric Design"],
     },
     why: {
       lead: "Choosing the metric is the most important modeling decision.",
@@ -129,6 +132,7 @@ const PROJECTS = [
   },
   {
     id: "diffusion",
+    aliases: ["quantum diffusion", "conditional diffusion", "synthetic quantum data"],
     charts: [
       { type: "ba", title: "Audit result", rows: [["Top-5 accuracy (%)", 64, 83, 100, false, "%"]] },
       { type: "bars", title: "Valid samples per run", unit: "%", max: 100, rows: [["Valid", 80], ["Rejected", 20]] },
@@ -166,6 +170,8 @@ const PROJECTS = [
   // ---- Projects from public GitHub repos (images downloaded into assets/projects/) ----
   {
     id: "matxtract",
+    highlight: "best speedup 1.43×, 90 runs, 0 failures",
+    aliases: ["matxtract", "gpu benchmarking", "benchmark-testing-of-4050", "rtx 4050", "cuda benchmark", "hpc project", "sparse matrix"],
     domain: "HPC · GPU",
     color: "#2de2ff",
     title: "MatXtract GPU Benchmarking",
@@ -208,6 +214,7 @@ const PROJECTS = [
   },
   {
     id: "compression",
+    aliases: ["neural compression", "vision-creator", "vision creator", "hackathon project", "ocr pipeline", "dncnn"],
     domain: "Computer Vision · Hackathon",
     color: "#ff4fd8",
     title: "Neural Compression Pipeline",
@@ -250,6 +257,8 @@ const PROJECTS = [
   },
   {
     id: "cricket",
+    highlight: "8-table 3NF schema covering 12 seasons",
+    aliases: ["ipl", "cricket", "cricket analytics", "database project", "ipl analytics"],
     domain: "Data Engineering · Analytics",
     color: "#3dffc5",
     title: "IPL Cricket Analytics",
@@ -284,11 +293,96 @@ const PROJECTS = [
       ],
     },
   },
+  // ---- Featured repositories ----
+  {
+    id: "alzhrag",
+    aliases: ["alzhrag", "alzh rag", "alzheimer", "alzheimers", "alzheimer's", "ontorag", "knowledge graph rag", "kg rag", "medcpt", "ontology rag"],
+    domain: "Medical AI · RAG · Knowledge Graph",
+    color: "#3dffc5",
+    title: "AlzhRAG: Ontology-Guided RAG for Alzheimer's Research",
+    tagline: "Answers about Alzheimer's disease from 2023 research papers, with every claim cited",
+    context: "Course project · ontology-guided retrieval-augmented generation",
+    repo: "https://github.com/nithishsrirams/AlzhRag_FullPipeline",
+    demo: "https://nithishsrirams.github.io/alzhrag/",
+    summary: {
+      overview: "An end-to-end RAG system over 2023 Alzheimer's disease papers from PubMed Central (69,521 passages). It combines MedCPT dense retrieval with a knowledge graph of about 32,000 concepts, and a local LLM (Qwen2.5-7B) answers with a citation on every sentence: [S#] for passages and [K#] for knowledge-graph facts.",
+      problem: "Dense retrieval alone struggles with structural questions such as 'what subtypes of X are described?' or 'what does Y contribute to?', and medical answers need to be traceable to their sources.",
+      approach: [
+        ["Hierarchical chunking", "Results sections split into ~350-token chunks, each linked to its section and paper"],
+        ["MedCPT + FAISS", "dense retrieval with MedCPT encoders, then cross-encoder reranking"],
+        ["Ontology layer", "entity linking to ~32K concepts and information-content-weighted graph expansion"],
+        ["Fusion + generation", "reciprocal rank fusion of passages and KG facts; Qwen2.5-7B via Ollama writes the cited answer"],
+        ["Confidence + web search", "a calibrated confidence score; low-confidence answers trigger a web-search MCP tool"],
+      ],
+      results: [
+        ["Judged correct (141 questions)", "70.6%", "79.1%"],
+        ["Exact answers", "50.5%", "77.8%"],
+        ["Citation faithfulness", "93.6%", "98.2%"],
+        ["Relation questions", "55%", "85%"],
+      ],
+      stack: ["Python", "MedCPT", "FAISS", "RDF / knowledge graph", "Qwen2.5-7B", "Ollama", "MCP", "LLM-as-judge"],
+    },
+    gallery: [
+      { src: "assets/projects/alzhrag/demo.jpg", caption: "The live AlzhRAG web app: 69,521 passages, 32,447 concepts, a citation on every sentence" },
+    ],
+    charts: [
+      { type: "bars", title: "Judged correct by configuration (141 questions)", unit: "%", max: 100, rows: [["Dense only", 70.6], ["Dense + labels", 71.6], ["Hybrid, fixed hops", 78.4], ["Hybrid, IC", 79.1], ["Hybrid, depth", 79.8]] },
+      { type: "ba", title: "Dense only → Hybrid IC, by question type", rows: [["Relation questions (30)", 55, 85, 100, false, "%"], ["Subtype questions (15)", 13, 57, 100, false, "%"], ["Content questions (86)", 83, 78, 100, false, "%"]] },
+    ],
+    why: {
+      lead: "Medical answers should be traceable, and a knowledge graph has to earn its place.",
+      points: [
+        ["Every claim cited", "Each sentence cites a passage or a knowledge-graph fact, so a reader can check it."],
+        ["Controlled experiments", "An empty-ontology control matched dense-only exactly, which shows the gains come from the ontology itself."],
+        ["Honest evaluation", "Bootstrap confidence intervals, an ontology-corruption test, and reporting where the hybrid is worse (content questions)."],
+      ],
+    },
+  },
+  {
+    id: "freshq",
+    highlight: "ViT label suggestions that learn from each confirmed capture",
+    aliases: ["freshq", "fresh q", "fridge", "fridge camera", "inventory app", "food inventory", "vit app"],
+    domain: "Computer Vision · Product",
+    color: "#ff6a3d",
+    title: "FreshQ: Fridge-Camera Inventory",
+    tagline: "A camera that tracks what goes in and out of your fridge, and learns your items",
+    context: "Personal project · working prototype",
+    repo: null,
+    privateNote: "",
+    summary: {
+      overview: "A local, end-to-end prototype for a portable fridge camera. FreshQ works with any camera the browser can see, infers from motion whether an item is going in or coming out, captures a frame automatically, suggests a label with a vision transformer, and keeps a timestamped inventory and activity log.",
+      problem: "Keeping track of what's in the fridge, and for how long, without typing everything in by hand.",
+      approach: [
+        ["Motion direction", "frame differencing in the browser: vertical movement means added, horizontal means taken out"],
+        ["Auto capture", "a frame is captured once movement settles; the user only confirms the label"],
+        ["ViT label suggestions", "zero-shot SigLIP suggestions; every confirmed image-label pair becomes a few-shot example"],
+        ["Fine-tuning", "a transfer-learning script for training a ViT classifier on labelled image folders"],
+        ["Local service", "standard-library Python server, REST API, and a SQLite inventory with an event log"],
+      ],
+      results: [
+        ["Packages needed to run", "", "0 (standard library)"],
+        ["REST API endpoints", "", "8"],
+      ],
+      stack: ["Python", "Vision Transformers (SigLIP / ViT)", "JavaScript", "SQLite", "REST API"],
+    },
+    gallery: [
+      { src: "assets/projects/freshq/logo.png", caption: "FreshQ logo", fit: "contain" },
+    ],
+    why: {
+      lead: "Let the model suggest, and let the person confirm.",
+      points: [
+        ["Trustworthy inventory", "A label is only a suggestion until the user accepts it, so the inventory never holds a guess."],
+        ["Learns from your own data", "Each confirmed capture becomes an example for recognizing that item next time."],
+        ["Privacy first", "Motion is processed in the browser and no continuous video is stored, only confirmed captures."],
+      ],
+    },
+  },
   // ---- Diffusion projects whose write-ups are still being prepared ----
   // TODO(Nithish): fill summary.problem / approach / results / stack and why.points,
   // then remove `pending: true`.
   {
     id: "diffusion-cv",
+    aliases: ["computer vision diffusion", "stereo vision", "neuroplasticity", "vision diffusion"],
     domain: "Diffusion · Computer Vision",
     color: "#2de2ff",
     title: "Diffusion Models for Computer Vision",
@@ -305,6 +399,7 @@ const PROJECTS = [
   },
   {
     id: "diffusion-racing",
+    aliases: ["autonomous racing", "racing", "self-driving", "driving diffusion"],
     domain: "Diffusion · Autonomous Racing",
     color: "#ff6a3d",
     title: "Diffusion Models for Autonomous Racing",
@@ -390,10 +485,11 @@ const PROJECTS = [
     if (c.type === "ba") {
       return `<figure class="pc ${compact ? "mini" : ""}"><figcaption>${esc(c.title)}</figcaption>${c.rows.map(([label, a, b, max, lower, unit]) => {
         const u = unit !== undefined ? unit : (c.unit || "");
-        const better = lower ? "▼" : "▲";
-        return `<div class="pc-row"><span class="pc-l">${esc(label)}</span>
+        const arrow = b > a ? "▲" : b < a ? "▼" : "=";
+        const improved = lower ? b < a : b > a;
+        return `<div class="pc-row${improved ? "" : " worse"}"><span class="pc-l">${esc(label)}</span>
           <div class="pc-bars"><i class="b0" style="--w:${(a / max) * 100}%"></i><i class="b1" style="--w:${(b / max) * 100}%"></i></div>
-          <span class="pc-v">${fmtv(a, u)} → <b>${fmtv(b, u)}</b> <em>${better}</em></span></div>`;
+          <span class="pc-v">${fmtv(a, u)} → <b>${fmtv(b, u)}</b> <em>${arrow}${improved ? "" : " lower"}</em></span></div>`;
       }).join("")}</figure>`;
     }
     const min = c.min || 0, max = c.max;
@@ -412,7 +508,7 @@ const PROJECTS = [
   window.projectThumb = (id) => {
     const p = PROJECTS.find((x) => x.id === id);
     if (!p) return "";
-    if (p.gallery) return `<img src="${esc(p.gallery[0].src)}" alt="${esc(p.gallery[0].caption)}" loading="lazy" />`;
+    if (p.gallery) return `<img src="${esc(p.gallery[0].src)}" alt="${esc(p.gallery[0].caption)}" loading="lazy"${p.gallery[0].fit === "contain" ? ' class="fit-contain"' : ""} />`;
     if (p.charts) return chartHTML(p.charts[0], true);
     return "";
   };
@@ -462,7 +558,10 @@ const PROJECTS = [
         <h3>Source code</h3>
         <p>The full code for <b>${esc(p.title)}</b> is on GitHub.</p>
         <code class="pm-url">${esc(p.repo.replace(/^https?:\/\//, ""))}</code>
-        <a class="pm-btn big" href="${esc(p.repo)}" target="_blank" rel="noopener">Open repository ↗</a>
+        <div class="pm-actions">
+          <a class="pm-btn big" href="${esc(p.repo)}" target="_blank" rel="noopener">Open repository ↗</a>
+          ${p.demo ? `<a class="pm-btn ghost" href="${esc(p.demo)}" target="_blank" rel="noopener">Open live demo ↗</a>` : ""}
+        </div>
       </section>`;
     }
     const subject = encodeURIComponent(`Walkthrough request: ${p.title}`);

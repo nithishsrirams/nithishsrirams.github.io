@@ -17,71 +17,8 @@ const ICONS = {
   ext: '<svg class="ext" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
 };
 
-// ---------- matching ----------
-const FILLER = [
-  "tell me more about", "tell me about", "can you tell me", "could you tell me",
-  "what is", "what are", "what's", "whats", "show me", "please", "i want to know",
-  "do you have", "can you", "your", "you're",
-];
-
-function normalize(s) {
-  return " " + s.toLowerCase()
-    .replace(/[’']/g, "'")
-    .replace(/[^a-z0-9@.'+\- ]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim() + " ";
-}
-
-const stem = (w) => w.replace(/(ies)$/, "y").replace(/(?<!s)s$/, "");
-
-function editDistance1(a, b) {
-  if (Math.abs(a.length - b.length) > 1) return false;
-  if (a.length === b.length) { // one swapped pair of adjacent letters ("expereince")
-    const d = [...a].map((c, i) => (c !== b[i] ? i : -1)).filter((i) => i >= 0);
-    if (d.length === 2 && d[1] === d[0] + 1 && a[d[0]] === b[d[1]] && a[d[1]] === b[d[0]]) return true;
-  }
-  let i = 0, j = 0, edits = 0;
-  while (i < a.length && j < b.length) {
-    if (a[i] === b[j]) { i++; j++; continue; }
-    if (++edits > 1) return false;
-    if (a.length > b.length) i++;
-    else if (b.length > a.length) j++;
-    else { i++; j++; }
-  }
-  return edits + (a.length - i) + (b.length - j) <= 1;
-}
-
-function scoreTopic(topic, q, tokens) {
-  let score = 0;
-  for (const kw of topic.keywords) {
-    const k = kw.toLowerCase();
-    if (k.includes(" ")) {
-      if (q.includes(" " + k + " ")) score += 2 + k.split(" ").length;
-    } else {
-      const ks = stem(k);
-      for (const t of tokens) {
-        if (t === k || stem(t) === ks) { score += 1.5; break; }
-        if (k.length >= 5 && t.length >= 5 && editDistance1(t, k)) { score += 1; break; } // typo tolerance
-      }
-    }
-  }
-  return score;
-}
-
-function findAnswer(raw) {
-  let q = normalize(raw);
-  const full = q;
-  for (const f of FILLER) q = q.split(" " + f + " ").join(" ");
-  const tokens = q.trim().split(" ").map((t) => t.replace(/^[.'\-]+|[.'\-]+$/g, "")).filter(Boolean);
-
-  let best = null, bestScore = 0;
-  for (const topic of TOPICS) {
-    // phrase keywords are matched against the unfiltered question too ("who are you")
-    const s = Math.max(scoreTopic(topic, q, tokens), scoreTopic(topic, full, tokens));
-    if (s > bestScore) { best = topic; bestScore = s; }
-  }
-  return bestScore >= 1 ? best : FALLBACK;
-}
+// ---------- matching: answers come from bot.js (BOT.answer), built on profile.js + projects.js ----------
+const findAnswer = (q) => BOT.answer(q);
 
 // ---------- rendering ----------
 const chat = document.getElementById("chat");

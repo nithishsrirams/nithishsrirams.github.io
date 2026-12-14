@@ -18,14 +18,14 @@ The page reads like a data pipeline. Each stage is one part of who I am:
 The hero animation is one diffusion process (noise → sample) on three domains: Quantum, Computer Vision and Autonomous Racing.
 
 ## Files
-- `index.html`, `portfolio.css`, `portfolio.js`: the portfolio. The timeline, validation demo and skill data live at the bottom of `portfolio.js`.
-- `projects.js`, `projects.css`: projects and the pop-up (Summary → Why this project → Code access).
-  The CV and racing diffusion projects are marked `pending: true`. Fill in their summary and why, then remove `pending`.
-- `chat.html`, `chat.css`, `app.js`, `data.js`: the chatbot. `data.js` holds its content.
-- `assets/`: resume PDF and favicon. `assets/projects/` holds images pulled from the public repos (MatXtract, Neural Compression).
+- `profile.js`: **the facts about me**: roles, education, certifications, awards, skills (with evidence) and cross-cutting themes. The page and the chatbot both read it.
+- `projects.js`, `projects.css`: every project (summary, why, repo/demo, images, charts) and the 3-screen pop-up. Projects with `repo: null` show a "private repository" screen.
+- `bot.js`: the chatbot engine. It builds every answer from `profile.js` + `projects.js`, so **edit facts there, not in the bot**. It says when something isn't in the data instead of guessing.
+- `index.html`, `portfolio.css`, `portfolio.js`: the page (lifecycle stages, featured repositories, achievements).
+- `chat.html`, `chat.css`, `app.js`, `data.js`: the chat page; `data.js` only holds the suggested starter questions.
+- `assets/`: resume PDF, favicon, and project images in `assets/projects/`.
 
-Project images and graphs: add `gallery: [{ src, caption }]` and/or `charts: [...]` to a project in `projects.js`.
-Chart types: `ba` (before → after bars) and `bars` (single values; the best one is highlighted).
+After editing, bump the `?v=` number on the script/style links in `index.html` and `chat.html` so visitors don't get a stale mix of old and new files.
 
 ## Run locally
 ```bash

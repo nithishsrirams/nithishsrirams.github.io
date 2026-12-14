@@ -15,6 +15,8 @@ const ICONS = {
   play: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>',
   reset: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
   down: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>',
+  cert: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="13" rx="1.5"/><path d="M7 7.5h10M7 10.5h6"/><circle cx="16" cy="17" r="3"/><path d="M14.5 19.5 14 22l2-1 2 1-.5-2.5"/></svg>',
+  trophy: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>',
   arrow: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>',
   close: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
   expand: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>',
@@ -342,7 +344,7 @@ frame.addEventListener("load", () => { frameReady = true; if (pending) { send(pe
 const send = (q) => frame.contentWindow.postMessage({ ask: q }, location.origin);
 
 function openChat(question) {
-  if (!frame.src) frame.src = "chat.html?embed=1";
+  if (!frame.src) frame.src = "chat.html?embed=1&v=20261214";
   body.classList.add("drawer-open");
   drawer.setAttribute("aria-hidden", "false");
   if (question) frameReady ? send(question) : (pending = question);
@@ -506,50 +508,7 @@ addEventListener("message", (e) => {
 //  03 EXPLORE: skill explorer (skill → evidence)
 // =========================================================
 (function skills() {
-  const SK = [
-    ["ML Data & Evaluation", [
-      ["Data Validation", [["IPL Cricket Analytics", "CHECK constraints and triggers that reject invalid rows at insert time."], ["Project 990", "Automated checks for nulls, schema drift and missing records. Root cause went from days to hours."], ["Uncharted Lab", "Validated configurations, metadata and energy values. Failures 20% → 5%."], ["IBM · Pfizer", "Validated privacy-sensitive clinical-trial data."]]],
-      ["Ground-Truth Construction", [["Uncharted Lab", "Graph-dataset pipeline that tripled training data, 5K → 15K."]]],
-      ["Synthetic Data", [["Uncharted Lab", "Conditional diffusion: 1,000 samples per run, 80% valid."]]],
-      ["Anomaly Detection", [["Project 990", "130K+ records monitored: −15% false positives, 15 critical cases caught."]]],
-      ["LLM-as-Judge", [["Recovery Engine", "Faithfulness scoring that took a medical RAG from 78% to 92%."]]],
-      ["Metric Design", [["Project 990", "Defined precision@10 for a 10M-record recommender: 0.42 → 0.61."]]],
-      ["A/B Testing", [["Uncharted Lab", "Audited synthetic data with A/B tests and embedding scores. Top-5 accuracy 64% → 83%."]]],
-    ]],
-    ["Generative & ML", [
-      ["Diffusion Models", [["Quantum · Uncharted Lab", "Conditional diffusion for synthetic quantum data."], ["Computer Vision", "Diffusion project (write-up in progress)."], ["Autonomous Racing", "Diffusion project (write-up in progress)."]]],
-      ["PyTorch", [["Uncharted Lab", "Trained GNNs: MAE 0.31 → 0.12, recall 71% → 89%."], ["Neural Compression", "DnCNN denoiser + OCR CNN: 99.1% accuracy on noisy digits."]]],
-      ["CNNs · Image Denoising", [["Neural Compression", "17-layer DnCNN + median filter: PSNR 21.4 → 29.8 dB."]]],
-      ["GNNs", [["Uncharted Lab", "Graph neural networks on quantum graph datasets, evaluated on held-out data."]]],
-      ["XGBoost", []], ["LightGBM", []],
-    ]],
-    ["LLMs & Agents", [
-      ["RAG · LangChain", [["Recovery Engine", "Retrieval pipeline over trusted medical sources."]]],
-      ["Tool-Use Agents (MCP)", [["Recovery Engine", "Agent that verifies every retrieved drug name against trusted APIs."]]],
-      ["BERT", [["Recovery Engine", "Query router: 0.91 F1, −35% LLM tokens."]]],
-      ["Qwen3-14B", [["Recovery Engine", "Answer generation model."]]],
-      ["IBM watsonx.ai", [["IBM", "Fine-tuned foundation models for medical clients and built their evaluation pipelines."]]],
-      ["Prompt Engineering", []],
-    ]],
-    ["Data Engineering", [
-      ["PySpark · SQL", [["IBM", "Production pipelines on AWS Glue and Snowflake. −60% data prep time."]]],
-      ["Snowflake · AWS", [["IBM", "Migrated 600+ tables from DB2: 40% faster queries, $2.5M saved."]]],
-      ["Delta Lake", [["Project 990", "Checkpointing for exactly-once, reproducible loads."]]],
-      ["YData Profiling", [["Project 990", "Automated data validation and profiling."]]],
-      ["Docker", [["IBM", "Containerized ML pipelines running at 99% reliability."], ["Neural Compression", "docker-compose for the two FastAPI services."]]],
-      ["MySQL · Schema Design", [["IPL Cricket Analytics", "8-table 3NF schema for 12 IPL seasons, with CTE and window-function analytics."]]],
-      ["CUDA · GPU Profiling", [["MatXtract", "Benchmarked 10 sparse matrices × 3 modes on an RTX 4050, with 20 Nsight Systems traces."]]],
-      ["FastAPI · Flask", [["Neural Compression", "OCR and compression microservices."], ["IPL Cricket Analytics", "Flask REST API with SQLAlchemy."]]],
-      ["React · TypeScript", [["IPL Cricket Analytics", "Analytics dashboard with Vite and Tailwind."]]],
-      ["Linux HPC", [["Project 990", "Trained a recommender on 10M records."]]],
-      ["FAISS", []], ["Java", []],
-    ]],
-    ["Ways of working", [
-      ["Code Review", [["IBM", "Ran code reviews and onboarded engineers as a junior team lead."]]],
-      ["Stakeholder Communication", [["IBM", "Explained results and trade-offs to pricing analysts, clinical technicians and product owners."]]],
-      ["Claude Code · Cursor", [["Daily", "Agentic coding tools I use every day."]]],
-    ]],
-  ];
+  const SK = SKILL_GROUPS; // shared with the chatbot, defined in profile.js
   const list = document.getElementById("skxList"), detail = document.getElementById("skxDetail");
   list.innerHTML = SK.map(([cat, items], gi) => `
     <div class="skx-group"><h4>${cat}</h4><div class="skx-chips">
