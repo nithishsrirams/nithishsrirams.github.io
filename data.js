@@ -10,6 +10,6 @@ const STARTERS = [
   "What are you doing now?",
   "Tell me about AlzhRAG",
   "What is your experience with LLMs?",
-  "What certifications do you have?",
+  "What courses have you taken?",
   "How can I contact you?",
 ];

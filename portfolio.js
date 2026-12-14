@@ -318,7 +318,7 @@ frame.addEventListener("load", () => { frameReady = true; if (pending) { send(pe
 const send = (q) => frame.contentWindow.postMessage({ ask: q }, location.origin);
 
 function openChat(question) {
-  if (!frame.src) frame.src = "chat.html?embed=1&v=20261215";
+  if (!frame.src) frame.src = "chat.html?embed=1&v=20261216";
   body.classList.add("drawer-open");
   drawer.setAttribute("aria-hidden", "false");
   if (question) frameReady ? send(question) : (pending = question);
@@ -346,32 +346,22 @@ addEventListener("message", (e) => {
 //  01 INGEST: interactive career timeline
 // =========================================================
 (function journey() {
+  // One line per point: the details live in the roles and projects below, not here.
   const J = [
-    { date: "2022", tag: "EDUCATION", c: "var(--q)", title: "B.Tech, Electrical & Electronics Engineering", where: "SASTRA University",
-      body: "My engineering foundation. Graduated May 2022 (GPA 3.2 / 4.0).", bullets: [] },
-    { date: "JAN 2023", tag: "WORK", c: "var(--med)", title: "Data Engineer at IBM", where: "Hyderabad · clients: Pfizer, Vision Service Plan",
-      body: "Two and a half years building production data pipelines for healthcare and enterprise clients.",
-      bullets: ["Pipelines for privacy-sensitive Pfizer clinical-trial data: −60% prep time",
-        "Fine-tuned and evaluated foundation models on watsonx.ai for medical clients",
-        "Led a 600+ table migration to AWS + Snowflake: 40% faster queries, $2.5M saved",
-        "Junior team lead · Developer of the Year (Consumer Products & Goods)"] },
-    { date: "2025", tag: "EDUCATION", c: "var(--q)", title: "M.S. Data Science at Indiana University", where: "Bloomington, IN",
-      body: "After IBM (Jul 2025) I started my M.S. in Data Science. GPA 3.95 / 4.00, graduating May 2027.", bullets: [] },
-    { date: "MAR 2026", tag: "WORK", c: "var(--cv)", title: "Project 990: volunteer → Data Scientist", where: "Bloomington, IN",
-      body: "Joined as a volunteer and was promoted to Data Scientist.",
-      bullets: ["Automated validation: root cause in hours, not days", "Anomaly detection on 130K+ records: 15 critical cases caught",
-        "Defined precision@10 for a 10M-record recommender: 0.42 → 0.61"] },
-    { date: "MAY 2026", tag: "RESEARCH", c: "var(--q)", title: "Quantum data research at Uncharted Lab", where: "Indiana University",
-      body: "Ground truth, synthetic data and graph neural networks for quantum systems.",
-      bullets: ["Graph-dataset pipeline: 5K → 15K samples, failures 20% → 5%",
-        "Conditional diffusion: 1,000 samples per run, 80% valid, top-5 accuracy 64% → 83%",
-        "GNNs: MAE 0.31 → 0.12, recall 71% → 89%"], project: "diffusion" },
-    { date: "JUN 2026", tag: "PROJECT", c: "var(--med)", title: "Built Recovery Engine", where: "Medical RAG · LLM evaluation",
-      body: "A medical RAG system that checks its own answers.",
-      bullets: ["LLM-as-judge: faithfulness 78% → 92%", "MCP agent verifies every drug name · BERT router cuts tokens 35%"], project: "recovery" },
-    { date: "NOW", tag: "DEC 2026", c: "var(--race)", now: true, title: "Data Scientist + finishing my M.S.", where: "Bloomington, IN",
-      body: "My Uncharted Lab internship wrapped up in November. Today I'm a Data Scientist at Project 990, finishing my M.S. (May 2027), and looking for my next role in Data Science or ML Engineering.",
-      bullets: [] },
+    { date: "2022", tag: "Education", c: "var(--q)", title: "B.Tech, Electrical & Electronics Engineering", where: "SASTRA University",
+      body: "My engineering foundation. Graduated May 2022 (GPA 3.2 / 4.0)." },
+    { date: "Jan 2023", tag: "Work", c: "var(--med)", title: "Data Engineer at IBM", where: "Hyderabad",
+      body: "Two and a half years of production data engineering for Pfizer and Vision Service Plan.", role: true },
+    { date: "2025", tag: "Education", c: "var(--q)", title: "M.S. Data Science at Indiana University", where: "Bloomington, IN",
+      body: "Started my M.S. after IBM. GPA 3.95 / 4.00. The courses are listed below.", courses: true },
+    { date: "Mar 2026", tag: "Work", c: "var(--cv)", title: "Project 990: volunteer → Data Scientist", where: "Bloomington, IN",
+      body: "Joined as a volunteer and was promoted to Data Scientist.", role: true },
+    { date: "May 2026", tag: "Research", c: "var(--q)", title: "Quantum data research at Uncharted Lab", where: "Indiana University",
+      body: "Ground truth, synthetic data and graph neural networks for quantum systems, until November 2026.", role: true },
+    { date: "Jun 2026", tag: "Project", c: "var(--med)", title: "Built Recovery Engine", where: "Medical RAG",
+      body: "A medical RAG system that checks its own answers.", project: "recovery" },
+    { date: "Fall 2026", tag: "Education", c: "var(--race)", now: true, title: "Final semester of coursework", where: "Indiana University",
+      body: "The last courses of my M.S. I graduate in May 2027.", courses: true },
   ];
   const track = document.querySelector(".j-track"), detail = document.getElementById("jDetail");
   let cur = J.length - 1;
@@ -392,20 +382,23 @@ addEventListener("message", (e) => {
     [...track.children].forEach((n, k) => { n.classList.toggle("on", k === cur); n.setAttribute("aria-selected", k === cur); });
     detail.style.setProperty("--jc", j.c);
     detail.innerHTML = `
-      <div class="jd-top"><span class="jd-tag">${j.tag}</span><span>${j.date === "NOW" ? "RIGHT NOW" : j.date}</span><span>· ${j.where}</span></div>
+      <div class="jd-top"><span class="jd-tag">${j.tag}</span><span>${j.date}</span><span>· ${j.where}</span></div>
       <h3>${j.title}</h3>
       <p>${j.body}</p>
-      ${j.bullets.length ? `<ul>${j.bullets.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
       <div class="jd-nav">
-        <button data-d="-1" ${cur === 0 ? "disabled" : ""}>← earlier</button>
-        <button data-d="1" ${cur === J.length - 1 ? "disabled" : ""}>later →</button>
-        ${j.project ? `<button data-p="${j.project}">open project ▸</button>` : ""}
+        <button data-d="-1" ${cur === 0 ? "disabled" : ""}>← Earlier</button>
+        <button data-d="1" ${cur === J.length - 1 ? "disabled" : ""}>Later →</button>
+        ${j.project ? `<button data-p="${j.project}">Open the project</button>` : ""}
+        ${j.role ? `<button data-go="#model">Read the role</button>` : ""}
+        ${j.courses ? `<button data-go="#courses">See the courses</button>` : ""}
       </div>`;
     detail.classList.remove("swap"); void detail.offsetWidth; detail.classList.add("swap");
   }
   detail.addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.p) openProject(b.dataset.p); else show(cur + +b.dataset.d);
+    if (b.dataset.p) openProject(b.dataset.p);
+    else if (b.dataset.go) document.querySelector(b.dataset.go).scrollIntoView({ behavior: "smooth", block: "start" });
+    else show(cur + +b.dataset.d);
   });
   track.addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight") { show(cur + 1); track.children[cur].focus(); }
@@ -413,6 +406,15 @@ addEventListener("message", (e) => {
   });
   show(cur);
   requestAnimationFrame(() => (track.scrollLeft = track.scrollWidth));
+})();
+
+// ---------- coursework (from profile.js; the explanations are on about.html) ----------
+(function courses() {
+  const el = document.getElementById("courses");
+  if (!el) return;
+  el.innerHTML = COURSES.map((t) => `
+    <div class="term"><h4>${t.term}${t.current ? ' <span class="dim">· this semester</span>' : ""}</h4>
+      <ul>${t.items.map((c) => `<li><a href="about.html#course-${c.name.toLowerCase().replace(/[^a-z]+/g, "-")}">${c.name}</a></li>`).join("")}</ul></div>`).join("");
 })();
 
 // =========================================================

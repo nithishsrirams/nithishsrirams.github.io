@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="portfolio.css?v=20261215" />
-  <link rel="stylesheet" href="projects.css?v=20261215" />
+  <link rel="stylesheet" href="portfolio.css?v=20261216" />
+  <link rel="stylesheet" href="projects.css?v=20261216" />
 </head>
 <body class="about-page">
   <canvas id="field" aria-hidden="true"></canvas>
@@ -20,10 +20,10 @@
     <a href="index.html" class="brand"><span class="brand-mark">NS</span><span>Nithish Sriram Srinivasan</span></a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#story">Story</a>
-      <a href="#focus">Focus</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
+      <a href="#courses">Courses</a>
       <a href="#how">How I work</a>
       <a href="index.html" class="nav-about">Portfolio</a>
     </nav>
@@ -47,9 +47,7 @@
       <dl class="glance panel" aria-label="At a glance">
         <div class="strip live"><dt>Now</dt><dd>Data Scientist, <b>Project 990</b><span>since Mar 2026</span></dd></div>
         <div class="strip"><dt>Studying</dt><dd>M.S. Data Science, <b>Indiana University Bloomington</b><span>GPA 3.95 / 4.00 · graduating May 2027</span></dd></div>
-        <div class="strip"><dt>Experience</dt><dd><b>2+ years</b> in production data and ML<span>IBM, Uncharted Lab, Project 990</span></dd></div>
         <div class="strip"><dt>Based in</dt><dd>Bloomington, Indiana</dd></div>
-        <div class="strip"><dt>Certified</dt><dd>AWS Cloud Practitioner · SAP Data Engineer</dd></div>
         <div class="strip"><dt>Looking for</dt><dd>Data Science or ML Engineering roles<span>data quality, evaluation, generative models</span></dd></div>
       </dl>
     </section>
@@ -74,37 +72,9 @@
     <section id="story" class="ab-section ab-story">
       <h2>The short version</h2>
       <div class="prose">
-        <p>I'm finishing an M.S. in Data Science at Indiana University Bloomington and working as a Data Scientist at Project 990, where I joined as a volunteer and was promoted. I have 2+ years of professional experience building production data and ML pipelines.</p>
-        <p>I started in electrical and electronics engineering at SASTRA University. At IBM, from January 2023 to July 2025, I built production pipelines for clients including Pfizer, where the data was privacy-sensitive clinical-trial records. I fine-tuned foundation models for medical clients on watsonx.ai and built the pipelines that evaluated them before delivery, and I led the migration of more than 600 tables to AWS and Snowflake, which made queries 40% faster and saved $2.5M. I was a junior team lead there and was named Developer of the Year for the Consumer Products &amp; Goods sector.</p>
-        <p>At Indiana I moved closer to modeling. At Uncharted Lab, from May to November 2026, I built the ground truth for research on quantum systems: a validated graph dataset that grew from 5K to 15K samples, conditional diffusion models that generate synthetic samples, and graph neural networks trained on the result. At Project 990 I run data validation, anomaly detection and recommender evaluation in production.</p>
-        <p>The thread through all of it: I make sure the data is right before I trust a model, I decide how a model will be judged before I train it, and I generate more data only when I can show it helps. I'm looking for Data Science or ML Engineering roles in data quality, evaluation and generative models.</p>
-      </div>
-    </section>
-
-    <!-- ================= FOCUS ================= -->
-    <section id="focus" class="ab-section">
-      <h2>What I focus on</h2>
-      <div class="focus-grid">
-        <article class="panel focus">
-          <h3>Data validation</h3>
-          <p>Automated checks for nulls, schema drift, missing records, duplicates and impossible values, plus triage that finds where the data went wrong.</p>
-          <p class="ev-line"><b>Days → hours</b> to root cause at Project 990 · <b>−60%</b> data prep time at IBM</p>
-        </article>
-        <article class="panel focus">
-          <h3>Ground-truth construction</h3>
-          <p>Building the labelled datasets that models learn from and are judged against, with validation built into the pipeline.</p>
-          <p class="ev-line"><b>5K → 15K</b> samples, failures <b>20% → 5%</b> at Uncharted Lab</p>
-        </article>
-        <article class="panel focus">
-          <h3>LLM and RAG evaluation</h3>
-          <p>LLM-as-judge scoring, citation faithfulness, controlled comparisons and confidence intervals, so a claimed improvement is a real one.</p>
-          <p class="ev-line">AlzhRAG <b>70.6 → 79.1%</b> judged correct · Recovery Engine faithfulness <b>78 → 92%</b></p>
-        </article>
-        <article class="panel focus">
-          <h3>Diffusion models and synthetic data</h3>
-          <p>Conditional diffusion models that generate data where real samples are scarce, audited with A/B tests and embedding scores. Applied to quantum data, computer vision and autonomous racing.</p>
-          <p class="ev-line"><b>80%</b> valid samples · top-5 accuracy <b>64 → 83%</b></p>
-        </article>
+        <p>I started in electrical and electronics engineering at SASTRA University, and my first job turned out to be about data more than circuits. At IBM I built production pipelines for clients including Pfizer, where the data was privacy-sensitive clinical-trial records and a mistake could not slip through. I also fine-tuned and evaluated foundation models for medical clients, led a large migration to AWS and Snowflake, and ran code reviews as a junior team lead.</p>
+        <p>I came to Indiana University to go deeper into modeling. At Uncharted Lab I built the ground truth for research on quantum systems, then generated synthetic samples with conditional diffusion models and trained graph neural networks on the result. At Project 990 I went from volunteer to Data Scientist, running validation, anomaly detection and recommender evaluation in production.</p>
+        <p>The thread through all of it: I make sure the data is right before I trust a model, I decide how a model will be judged before I train it, and I generate more data only when I can show it helps.</p>
       </div>
     </section>
 
@@ -140,13 +110,20 @@
       </div>
     </section>
 
+    <!-- ================= COURSEWORK (from profile.js) ================= -->
+    <section id="courses" class="ab-section">
+      <h2>Coursework</h2>
+      <p class="section-lede">Graduate courses for my M.S. in Data Science at Indiana University, what each one covered, and where it shows up in my work.</p>
+      <div id="abCourses"></div>
+    </section>
+
     <!-- ================= HOW I WORK ================= -->
     <section id="how" class="ab-section">
       <h2>How I work</h2>
       <div class="principles">
-        <article><h3>Validate before modeling</h3><p>Every role I've had starts with a validation layer: clinical-trial data at IBM, quantum configurations at Uncharted Lab, production records at Project 990.</p></article>
-        <article><h3>Define the metric first</h3><p>At Project 990 the recommender had no agreed measure of "better" until I defined precision@10. Then it went from 0.42 to 0.61.</p></article>
-        <article><h3>Report what didn't work</h3><p>In AlzhRAG the knowledge graph made content questions slightly worse (83% → 78%), and the write-up says so. In MatXtract, fast-math slowed some matrices down; that finding is the point of the study.</p></article>
+        <article><h3>Validate before modeling</h3><p>Every role I've had started with a validation layer, before any model was trained or trusted.</p></article>
+        <article><h3>Define the metric first</h3><p>At Project 990 the recommender had no agreed measure of "better" until I defined precision@10. Only then could we tell whether a change helped.</p></article>
+        <article><h3>Report what didn't work</h3><p>In AlzhRAG the knowledge graph made one type of question slightly worse, and the write-up says so. In MatXtract, fast-math slowed some matrices down; that finding is the point of the study.</p></article>
         <article><h3>Make it reproducible</h3><p>Exactly-once loads with Delta Lake checkpointing, scripted benchmark pipelines, and evaluation runs with bootstrap confidence intervals.</p></article>
       </div>
     </section>
@@ -180,9 +157,9 @@
     <iframe id="chatFrame" title="Portfolio chatbot"></iframe>
   </aside>
 
-  <script src="profile.js?v=20261215"></script>
-  <script src="projects.js?v=20261215"></script>
-  <script src="about.js?v=20261215"></script>
-  <script src="field.js?v=20261215"></script>
+  <script src="profile.js?v=20261216"></script>
+  <script src="projects.js?v=20261216"></script>
+  <script src="about.js?v=20261216"></script>
+  <script src="field.js?v=20261216"></script>
 </body>
 </html>

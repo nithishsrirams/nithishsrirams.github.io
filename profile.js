@@ -81,6 +81,41 @@ const ACHIEVEMENTS = {
   ],
 };
 
+// Graduate coursework at Indiana University (M.S. Data Science).
+// "learned" is what the course covered; "used" links it to work on this site, where there is a clear link.
+const COURSES = [
+  { term: "Fall 2025", items: [
+    { name: "Introduction to Statistics",
+      learned: "The statistical methods a data scientist relies on: probability and distributions, sampling, estimation and confidence intervals, hypothesis testing, regression, and the design of experiments.",
+      used: "A/B tests for synthetic data at Uncharted Lab; bootstrap confidence intervals in AlzhRAG." },
+    { name: "Applied Machine Learning",
+      learned: "The main families of machine learning models and where each one fits: linear and logistic regression, decision trees and ensembles such as random forests and gradient boosting, support vector machines, clustering and dimensionality reduction, with feature engineering, cross-validation and model evaluation on real datasets.",
+      used: "Metric design and evaluation of the 10M-record recommender at Project 990." },
+    { name: "Deep Learning Systems",
+      learned: "How deep learning works underneath the frameworks: automatic differentiation, optimizers and training dynamics, CNNs, sequence models and transformers, and the systems side of training and serving models efficiently on GPUs.",
+      used: "PyTorch GNNs and conditional diffusion models at Uncharted Lab." },
+  ] },
+  { term: "Spring 2026", items: [
+    { name: "Computer Vision",
+      learned: "How machines see: image formation and filtering, features and matching, camera geometry and stereo, segmentation and recognition, and deep learning for vision with CNNs.",
+      used: "Image denoising and OCR in the Neural Compression pipeline; diffusion models for computer vision." },
+    { name: "Applied Database Techniques",
+      learned: "Relational modeling and normalization, SQL from joins to CTEs and window functions, constraints and triggers, indexing and query optimization, and transactions.",
+      used: "IPL Cricket Analytics: a 3NF MySQL schema with constraints, triggers and window-function analytics." },
+    { name: "High Performance Computing",
+      learned: "Parallel programming and performance engineering: CPU and GPU architecture, CUDA, parallel patterns, the memory hierarchy, and how to profile and benchmark code properly.",
+      used: "MatXtract: benchmarking and profiling a CUDA sparse-matrix library on an RTX 4050." },
+  ] },
+  { term: "Fall 2026", current: true, items: [
+    { name: "Advanced Machine Learning for Computational Linguistics",
+      learned: "Machine learning for language: word embeddings, sequence models, transformers and pretrained language models, fine-tuning, and how to evaluate NLP systems.",
+      used: "LLM and RAG evaluation in AlzhRAG and Recovery Engine." },
+    { name: "Human-Robot Interaction",
+      learned: "How people and robots work together: perception and social signals, designing interactions, running user studies to evaluate them, and the ethics of autonomous systems.",
+      used: "" },
+  ] },
+];
+
 // Skills, each with the evidence of where it was used (shown in the page's skill explorer and used by the chatbot).
 const SKILL_GROUPS = [
   ["ML Data & Evaluation", [

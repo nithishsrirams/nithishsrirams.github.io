@@ -44,7 +44,7 @@
       <button class="prow" data-project="${p.id}">
         <span class="prow-main"><b>${esc(short(p))}</b><span>${esc(p.tagline)}</span></span>
         <span class="prow-meta">${esc(p.domain)}</span>
-        <span class="prow-result">${esc(keyResult(p))}</span>
+        <span class="prow-result">${esc((p.summary.stack || []).slice(0, 4).join(" · "))}</span>
         <span class="prow-code">${p.repo ? "Public repo" : "Private"}${p.demo ? " · live demo" : ""}</span>
       </button>`).join("")}</div>`).join("");
 
@@ -60,6 +60,20 @@
     ...ACHIEVEMENTS.awards.map((a) => `<div class="line-item"><b>${esc(a.name)}</b><span class="dim">Award · ${esc(a.detail)}</span></div>`),
   ].join("");
 
+  // ---- coursework ----
+  const slug = (n) => "course-" + n.toLowerCase().replace(/[^a-z]+/g, "-");
+  document.getElementById("abCourses").innerHTML = COURSES.map((t) => `
+    <div class="term-block">
+      <h3 class="sub-head">${esc(t.term)}${t.current ? " · this semester" : ""}</h3>
+      <div class="course-list">${t.items.map((c) => `
+        <article class="course" id="${slug(c.name)}">
+          <h4>${esc(c.name)}</h4>
+          <p>${esc(c.learned)}</p>
+          ${c.used ? `<p class="course-used"><b>Where it shows up:</b> ${esc(c.used)}</p>` : ""}
+        </article>`).join("")}</div>
+    </div>`).join("");
+  if (location.hash.startsWith("#course")) requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView());
+
   // ---- project pop-ups ----
   document.querySelectorAll("[data-project]").forEach((b) => b.addEventListener("click", () => openProject(b.dataset.project)));
 
@@ -69,7 +83,7 @@
   frame.addEventListener("load", () => { ready = true; if (pending) { send(pending); pending = null; } });
   const send = (q) => frame.contentWindow.postMessage({ ask: q }, location.origin);
   function openChat(q) {
-    if (!frame.src) frame.src = "chat.html?embed=1&v=20261215";
+    if (!frame.src) frame.src = "chat.html?embed=1&v=20261216";
     body.classList.add("drawer-open"); drawer.setAttribute("aria-hidden", "false");
     if (q) ready ? send(q) : (pending = q);
   }

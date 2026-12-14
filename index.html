@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="portfolio.css?v=20261215" />
-  <link rel="stylesheet" href="projects.css?v=20261215" />
+  <link rel="stylesheet" href="portfolio.css?v=20261216" />
+  <link rel="stylesheet" href="projects.css?v=20261216" />
 </head>
 <body>
   <!-- background: an energy landscape that denoises as you scroll -->
@@ -84,12 +84,6 @@
         <button class="core-open" id="coreOpen">Open this project →</button>
       </figure>
 
-      <div class="figures">
-        <div><b>2+</b><span>years building production data and ML pipelines</span></div>
-        <div><b>10M</b><span>records in a recommender I evaluate</span></div>
-        <div><b>5K → 15K</b><span>validated quantum training samples</span></div>
-        <div><b class="hot">79.1%</b><span>answers judged correct in AlzhRAG, up from 70.6%</span></div>
-      </div>
     </section>
 
     <!-- ================= PIPELINE MAP ================= -->
@@ -102,7 +96,7 @@
         <li><a href="#explore"><b>Explore</b><em>Feature space: skills, with evidence</em></a></li>
         <li><a href="#model"><b>Model</b><em>Training runs: my experience</em></a></li>
         <li><a href="#evaluate"><b>Evaluate</b><em>Measured results: my projects</em></a></li>
-        <li><a href="#deploy"><b>Deploy</b><em>In production: what I'm doing now</em></a></li>
+        <li><a href="#deploy"><b>Deploy</b><em>Shipping: where I'm heading next</em></a></li>
       </ol>
     </section>
 
@@ -110,19 +104,22 @@
     <section id="ingest" class="stage">
       <p class="caption">Ingest · where raw data enters a pipeline</p>
       <h2>Where I come from</h2>
-      <p class="section-lede">An engineering degree, two and a half years of production data work at IBM, then graduate school, research and a data science role. Pick any point on the timeline.</p>
+      <p class="section-lede">Pick any point on the timeline.</p>
       <div class="journey" id="journey">
         <div class="j-track" role="tablist" aria-label="Career timeline"></div>
         <div class="panel j-detail" id="jDetail" aria-live="polite"></div>
       </div>
-      <button class="ask-inline" data-ask="Summarize your profile"><span data-icon="chat"></span>Ask the bot for a summary</button>
+
+      <h3 class="sub-head">Coursework · M.S. Data Science, Indiana University</h3>
+      <div class="courses" id="courses"></div>
+      <a class="more-link" href="about.html#courses">What I learned in each course →</a>
     </section>
 
     <!-- ================= VALIDATE ================= -->
     <section id="validate" class="stage">
       <p class="caption">Validate · where bad data gets caught before it reaches a model</p>
       <h2>I check the data before I trust the model</h2>
-      <p class="section-lede">A model is only as good as the ground truth it learns from and is judged against. Run the checks on a messy batch to see how I work.</p>
+      <p class="section-lede">A model is only as good as the ground truth it learns from and is judged against. I've built this layer for clinical-trial data at IBM, quantum data at Uncharted Lab and production records at Project 990. Run the checks on a messy batch to see how it works.</p>
 
       <div class="vdemo">
         <div class="panel vtable-wrap">
@@ -144,27 +141,6 @@
         </div>
       </div>
 
-      <h3 class="sub-head">Where I do this for real</h3>
-      <div class="evidence">
-        <article class="panel ev">
-          <span class="ev-where">IBM, for Pfizer</span>
-          <h4>Clinical-trial data</h4>
-          <p>Onboarded, normalized and validated privacy-sensitive clinical-trial data from SAP BW and DB2.</p>
-          <div class="ev-kpi"><b>−60%</b> data prep time</div>
-        </article>
-        <article class="panel ev">
-          <span class="ev-where">Uncharted Lab</span>
-          <h4>Quantum ground truth</h4>
-          <p>Automated checks on configurations, metadata and energy values for a graph-dataset pipeline.</p>
-          <div class="ev-kpi"><b>20% → 5%</b> failures · <b>5K → 15K</b> samples</div>
-        </article>
-        <article class="panel ev">
-          <span class="ev-where">Project 990</span>
-          <h4>Production monitoring</h4>
-          <p>YData Profiling, LLM-assisted triage and anomaly detection on 130K+ records.</p>
-          <div class="ev-kpi"><b>Days → hours</b> to root cause · <b>15</b> critical cases caught</div>
-        </article>
-      </div>
     </section>
 
     <!-- ================= EXPLORE ================= -->
@@ -195,17 +171,15 @@
             <li>Defined <b>precision@10</b> for a recommender on <b>10M records</b> (Linux HPC): <b>0.42 → 0.61</b>.</li>
           </ul>
           <div class="tags"><span>YData Profiling</span><span>Delta Lake</span><span>Linux HPC</span><span>Metric design</span></div>
+          <button class="run-link" data-project="ml">Open the recommender and anomaly-detection work →</button>
         </article>
 
         <article class="panel run">
           <div class="run-meta"><span class="status">Completed</span><span>May 2026 – Nov 2026</span></div>
           <h3>Research Quantum Data Intern <span class="dim">· Uncharted Lab, Indiana University</span></h3>
-          <ul>
-            <li>Ground truth: a graph-dataset pipeline that took training data from <b>5K to 15K</b>, with failures down from <b>20% to 5%</b>.</li>
-            <li>Synthetic data with <b>conditional diffusion models</b>: 1,000 samples per run, <b>80% valid</b>. Auditing with A/B tests and embedding scoring raised top-5 accuracy from <b>64% to 83%</b>.</li>
-            <li>PyTorch <b>GNNs</b>: MAE <b>0.31 → 0.12</b>, recall <b>71% → 89%</b> on held-out data.</li>
-          </ul>
+          <p class="run-summary">Built the ground truth for research on quantum systems: a validated graph dataset, synthetic samples from conditional diffusion models, and graph neural networks trained on both. The results are in the two projects below.</p>
           <div class="tags"><span>PyTorch</span><span>GNNs</span><span>Diffusion models</span><span>A/B testing</span></div>
+          <div class="run-links"><button class="run-link" data-project="quantum">Quantum ground-truth pipeline →</button><button class="run-link" data-project="diffusion">Conditional diffusion for quantum data →</button></div>
         </article>
 
         <article class="panel run">
@@ -296,13 +270,6 @@
           <div class="proj-kpis"><span><b>5K → 15K</b> samples</span><span><b>0.31 → 0.12</b> MAE</span></div>
           <span class="proj-open">Open project →</span>
         </button>
-        <button class="panel proj" data-project="ml">
-          <span class="proj-idx">Production ML</span>
-          <h3>Recommender and anomaly detection</h3>
-          <p>Production ML on 10M records, with a metric I defined and a validation layer around it.</p>
-          <div class="proj-kpis"><span><b>0.42 → 0.61</b> P@10</span><span><b>130K+</b> monitored</span></div>
-          <span class="proj-open">Open project →</span>
-        </button>
         <button class="panel proj" data-project="compression">
           <span class="proj-idx">Computer vision · hackathon</span>
           <h3>Neural compression pipeline</h3>
@@ -319,17 +286,6 @@
         </button>
       </div>
 
-      <div class="panel metrics" aria-label="Baseline versus final results">
-        <div class="metrics-head"><h3>Baseline → final, across projects</h3><div class="legend"><span class="lg base"></span>Baseline <span class="lg fin"></span>Final</div></div>
-        <div class="metrics-grid">
-          <div class="metric" data-base="70.6" data-final="79.1" data-max="100" data-unit="%"><span class="m-name">Answers judged correct</span><span class="m-src">AlzhRAG</span></div>
-          <div class="metric" data-base="78" data-final="92" data-max="100" data-unit="%"><span class="m-name">RAG answer faithfulness</span><span class="m-src">Recovery Engine</span></div>
-          <div class="metric" data-base="71" data-final="89" data-max="100" data-unit="%"><span class="m-name">GNN recall</span><span class="m-src">Uncharted Lab</span></div>
-          <div class="metric" data-base="64" data-final="83" data-max="100" data-unit="%"><span class="m-name">Synthetic data top-5 accuracy</span><span class="m-src">Diffusion · quantum</span></div>
-          <div class="metric" data-base="0.42" data-final="0.61" data-max="1" data-unit=""><span class="m-name">Recommender precision@10</span><span class="m-src">Project 990</span></div>
-          <div class="metric lower" data-base="0.31" data-final="0.12" data-max="0.35" data-unit=""><span class="m-name">GNN MAE <em>(lower is better)</em></span><span class="m-src">Uncharted Lab</span></div>
-        </div>
-      </div>
     </section>
 
     <!-- ================= ACHIEVEMENTS ================= -->
@@ -345,38 +301,17 @@
     </section>
 
     <!-- ================= DEPLOY ================= -->
-    <section id="deploy" class="stage">
-      <p class="caption">Deploy · what runs in production</p>
-      <h2>What's live right now</h2>
-      <div class="prod">
-        <div class="panel svc">
-          <div class="svc-head"><span class="svc-state live">Live</span><span class="dim">since Mar 2026</span></div>
-          <h3>Data Scientist · Project 990</h3>
-          <p>Running data validation, anomaly detection and recommender evaluation in production.</p>
-        </div>
-        <div class="panel svc">
-          <div class="svc-head"><span class="svc-state">In progress</span><span class="dim">graduating May 2027</span></div>
-          <h3>M.S. Data Science · IU Bloomington</h3>
-          <p>GPA 3.95 / 4.00.</p>
-        </div>
-        <div class="panel svc">
-          <div class="svc-head"><span class="svc-state">Open</span><span class="dim">next role</span></div>
-          <h3>Looking for my next role</h3>
-          <p>Data Science or ML Engineering, especially data quality, evaluation and generative models.</p>
-        </div>
-      </div>
-
-      <div class="deploy-card">
-        <h3>Let's talk</h3>
-        <p>Ask the bot anything about my work, read the full summary, or reach me directly.</p>
-        <div class="cta">
-          <button class="btn" data-ask><span data-icon="chat"></span>Ask about me</button>
-          <a class="btn ghost" href="about.html">Full summary</a>
-          <a class="btn ghost" href="mailto:anushsriram09@gmail.com"><span data-icon="mail"></span>Email</a>
-          <a class="btn ghost" href="https://www.linkedin.com/in/nithishsriram" target="_blank" rel="noopener"><span data-icon="linkedin"></span>LinkedIn</a>
-          <a class="btn ghost" href="https://github.com/nithishsrirams" target="_blank" rel="noopener"><span data-icon="github"></span>GitHub</a>
-          <a class="btn ghost" href="assets/resume.pdf" target="_blank" rel="noopener"><span data-icon="file"></span>Resume</a>
-        </div>
+    <section id="deploy" class="stage deploy">
+      <p class="caption">Deploy · shipping to production</p>
+      <h2>Next deployment: your team</h2>
+      <p class="section-lede">I graduate in May 2027 and I'm looking for Data Science or ML Engineering roles in data quality, evaluation and generative models.</p>
+      <div class="cta">
+        <button class="btn" data-ask><span data-icon="chat"></span>Ask about me</button>
+        <a class="btn ghost" href="about.html">Full summary</a>
+        <a class="btn ghost" href="mailto:anushsriram09@gmail.com"><span data-icon="mail"></span>Email</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/nithishsriram" target="_blank" rel="noopener"><span data-icon="linkedin"></span>LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/nithishsrirams" target="_blank" rel="noopener"><span data-icon="github"></span>GitHub</a>
+        <a class="btn ghost" href="assets/resume.pdf" target="_blank" rel="noopener"><span data-icon="file"></span>Resume</a>
       </div>
     </section>
 
@@ -403,9 +338,9 @@
     <iframe id="chatFrame" title="Portfolio chatbot"></iframe>
   </aside>
 
-  <script src="profile.js?v=20261215"></script>
-  <script src="projects.js?v=20261215"></script>
-  <script src="portfolio.js?v=20261215"></script>
-  <script src="field.js?v=20261215"></script>
+  <script src="profile.js?v=20261216"></script>
+  <script src="projects.js?v=20261216"></script>
+  <script src="portfolio.js?v=20261216"></script>
+  <script src="field.js?v=20261216"></script>
 </body>
 </html>

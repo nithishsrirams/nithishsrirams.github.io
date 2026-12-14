@@ -175,9 +175,33 @@ const BOT = (function () {
       [L.linkedin, L.resume], ["What did you do at IBM?", "Summarize your profile"]);
   }
 
+  const ALL_COURSES = COURSES.flatMap((t) => t.items.map((c) => ({ ...c, term: t.term, current: t.current })));
+  const COURSE_ALIASES = {
+    "Introduction to Statistics": ["statistics", "stats", "intro to statistics"],
+    "Applied Machine Learning": ["applied machine learning", "applied ml"],
+    "Deep Learning Systems": ["deep learning systems", "deep learning course", "deep learning class"],
+    "Computer Vision": ["computer vision course", "computer vision class", "cv course", "vision course"],
+    "Applied Database Techniques": ["applied database", "database techniques", "database course", "database class", "databases course"],
+    "High Performance Computing": ["high performance computing", "hpc course", "hpc class", "e517"],
+    "Advanced Machine Learning for Computational Linguistics": ["computational linguistics", "advanced machine learning", "nlp course", "nlp class", "linguistics"],
+    "Human-Robot Interaction": ["human robot", "human-robot", "robotic", "robotics", "hri", "human robotic interaction"],
+  };
+  function findCourse(q) {
+    return ALL_COURSES.find((c) => has(q, c.name) || (COURSE_ALIASES[c.name] || []).some((a) => has(q, a)));
+  }
+  function courseAnswer(c) {
+    return out("course", `<p><b>${esc(c.name)}</b> <span class="muted">· ${esc(c.term)}${c.current ? " (this semester)" : ""}</span></p><p>${esc(c.learned)}</p>${c.used ? `<p><b>Where it shows up:</b> ${esc(c.used)}</p>` : ""}`,
+      [{ label: "All courses", url: "about.html#courses", icon: "link" }], ["What courses have you taken?", "What did you study?"]);
+  }
+  function coursesAll() {
+    return out("courses", `<p>My graduate coursework for the M.S. in Data Science at Indiana University:</p>${COURSES.map((t) => `<p><b>${esc(t.term)}</b>${t.current ? " <span class=\"muted\">(this semester)</span>" : ""}</p>${ul(t.items.map((c) => esc(c.name)))}`).join("")}<p class="muted">Ask about any course to hear what it covered.</p>`,
+      [{ label: "What I learned in each", url: "about.html#courses", icon: "link" }], ["What did you learn in Computer Vision?", "What did you learn in High Performance Computing?", "What did you study?"]);
+  }
+
   function education() {
-    return out("education", `<div class="timeline">${EDUCATION.map((e) => `<div><span class="t-date">${esc(e.dates)}</span><b>${esc(e.degree)}</b> · ${esc(e.school)} · GPA ${esc(e.gpa)}</div>`).join("")}</div>`,
-      [L.resume], ["What are you doing now?", "What are your skills?"]);
+    return out("education", `<div class="timeline">${EDUCATION.map((e) => `<div><span class="t-date">${esc(e.dates)}</span><b>${esc(e.degree)}</b> · ${esc(e.school)} · GPA ${esc(e.gpa)}</div>`).join("")}</div>
+      <p>At Indiana I've taken ${ALL_COURSES.length} graduate courses, from statistics and applied machine learning to computer vision, high performance computing and computational linguistics.</p>`,
+      [L.resume, { label: "Courses", url: "about.html#courses", icon: "link" }], ["What courses have you taken?", "What are you doing now?"]);
   }
 
   function years() {
@@ -253,6 +277,7 @@ const BOT = (function () {
     projects: RX(" (projects?|built|build|portfolio|work samples|repos|repositories|showcase) "),
     github: RX(" (github|git hub) "),
     skills: RX(" (skills?|tech stack|stack|tools|technologies|technology|expertise|good at|proficien\\S*|toolkit) "),
+    courses: RX(" (courses?|coursework|classes|class|subjects|curriculum|semester|syllabus|learn|learned|learnt|taught|study|studied|fall 2025|spring 2026|fall 2026) "),
     doYou: /(?:do you know|do you use|have you (?:ever )?(?:used|worked with|worked on|done|built with)|any experience (?:with|in)|experience (?:with|in)|familiar with|know how to use|skilled in|proficient in|worked with|know)\s+(.+)/,
   };
 
@@ -287,6 +312,11 @@ const BOT = (function () {
     if (project && I.why.test(q)) return projectAnswer(project, true);
     if (I.achievements.test(q)) return achievements(q);
     if (project) return projectAnswer(project, false);
+
+    // coursework: a specific course, or the full list
+    const course = findCourse(q);
+    if (course && (I.courses.test(q) || (has(q, course.name) && course.name.length > 25))) return courseAnswer(course); // short names like "Computer Vision" are also topics
+    if (I.courses.test(q) && !/ (project|role|job|work) /.test(q) && / (course|courses|coursework|classes|class|subjects|semester|curriculum|taken|took) /.test(q)) return coursesAll();
 
     // "have you used X?" → evidence for X, or say it isn't listed
     const m = q.match(I.doYou);
