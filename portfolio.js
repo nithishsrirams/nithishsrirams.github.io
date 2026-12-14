@@ -414,7 +414,7 @@ addEventListener("message", (e) => {
   if (!el) return;
   el.innerHTML = COURSES.map((t) => `
     <div class="term"><h4>${t.term}${t.current ? ' <span class="dim">· this semester</span>' : ""}</h4>
-      <ul>${t.items.map((c) => `<li><a href="about.html#course-${c.name.toLowerCase().replace(/[^a-z]+/g, "-")}">${c.name}</a></li>`).join("")}</ul></div>`).join("");
+      <ul>${t.items.map((c) => `<li>${c.name}</li>`).join("")}</ul></div>`).join("");
 })();
 
 // =========================================================

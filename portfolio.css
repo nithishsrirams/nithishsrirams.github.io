@@ -435,7 +435,7 @@ h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.06; letter-spacing: -0.
 .term h4 { margin: 0 0 10px; font-size: 16px; }
 .term h4 .dim { font: 400 13px var(--body); }
 .term ul { list-style: none; margin: 0; padding: 0; }
-.term li { padding: 6px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.term li { padding: 6px 0; border-top: 1px solid var(--line); font-size: 15px; color: var(--soft); }
 .term li:first-child { border-top: 0; }
 .term a { text-decoration: none; color: var(--soft); }
 .term a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
