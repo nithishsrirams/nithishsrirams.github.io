@@ -21,7 +21,11 @@ The hero animation is one diffusion process (noise → sample) on three domains:
 - `profile.js`: **the facts about me**: roles, education, certifications, awards, skills (with evidence) and cross-cutting themes. The page and the chatbot both read it.
 - `projects.js`, `projects.css`: every project (summary, why, repo/demo, images, charts) and the 3-screen pop-up. Projects with `repo: null` show a "private repository" screen.
 - `bot.js`: the chatbot engine. It builds every answer from `profile.js` + `projects.js`, so **edit facts there, not in the bot**. It says when something isn't in the data instead of guessing.
-- `index.html`, `portfolio.css`, `portfolio.js`: the page (lifecycle stages, featured repositories, achievements).
+- `index.html`, `portfolio.css`, `portfolio.js`: the main page (lifecycle stages, featured repositories, achievements).
+- `about.html`, `about.js`: the full summary page. Experience, projects, skills, education and achievements are rendered from `profile.js` + `projects.js`; the story and "how I work" text is in the HTML.
+- `field.js`: the background, contour lines of an energy landscape that lose their noise as you scroll (like a diffusion model's reverse process). Shared by both pages.
+
+Style: night #16191c, steel #d5dbe0, white, and one alarm-red accent #e8251a used sparingly. Inter Tight for headings, Inter for text.
 - `chat.html`, `chat.css`, `app.js`, `data.js`: the chat page; `data.js` only holds the suggested starter questions.
 - `assets/`: resume PDF, favicon, and project images in `assets/projects/`.
 

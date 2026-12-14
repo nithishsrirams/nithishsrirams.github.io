@@ -2,7 +2,7 @@
 //  Portfolio interactions
 //   - "core" particle engine: diffusion on Quantum → Computer Vision → Autonomous Racing
 //   - interactive timeline, validation demo, skill explorer
-//   - lifecycle rail, reveals, metric bars, counters
+//   - lifecycle rail, metric bars, contour background
 //   - project pop-ups and the "Ask about me" chat drawer
 // =========================================================
 
@@ -17,6 +17,7 @@ const ICONS = {
   down: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>',
   cert: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="13" rx="1.5"/><path d="M7 7.5h10M7 10.5h6"/><circle cx="16" cy="17" r="3"/><path d="M14.5 19.5 14 22l2-1 2 1-.5-2.5"/></svg>',
   trophy: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>',
+  chat: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>',
   arrow: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>',
   close: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
   expand: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>',
@@ -29,16 +30,6 @@ const ICONS = {
 document.querySelectorAll("[data-icon]").forEach((n) => (n.innerHTML = ICONS[n.dataset.icon] || ""));
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// ---------- boot sequence (once per session, skippable) ----------
-(function boot() {
-  const el = document.getElementById("boot");
-  if (reduceMotion || sessionStorage.getItem("booted")) { el.remove(); return; }
-  sessionStorage.setItem("booted", "1");
-  const done = () => { el.classList.add("done"); setTimeout(() => el.remove(), 600); };
-  el.addEventListener("click", done);
-  setTimeout(done, 1350);
-})();
 
 // =========================================================
 //  CORE PARTICLE ENGINE: one diffusion process, three domains
@@ -56,7 +47,7 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const elDesc = document.getElementById("coreDesc");
   const elStat = document.getElementById("coreStat");
 
-  const Q = [157, 123, 255], CV = [45, 226, 255], RACE = [255, 106, 61], DF = [255, 79, 216], MED = [61, 255, 197], WH = [232, 236, 255];
+  const WH = [238, 241, 243], Q = [208, 214, 219], CV = [150, 159, 167], RED = [232, 37, 26], RACE = RED, DF = RED, MED = RED; // steel + one alarm-red accent
   const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
   const rnd = (a = 1) => (Math.random() * 2 - 1) * a;
   const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
@@ -101,11 +92,16 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
     g.fillStyle = mg; g.beginPath(); g.moveTo(4, 110); g.lineTo(52, 40); g.lineTo(82, 80); g.lineTo(108, 54); g.lineTo(156, 110); g.closePath(); g.fill(); // mountains
     g.fillStyle = "#e8ecff"; g.beginPath(); g.moveTo(52, 40); g.lineTo(62, 55); g.lineTo(42, 55); g.closePath(); g.fill(); // snow cap
     g.strokeStyle = "#2de2ff"; g.lineWidth = 2; g.strokeRect(2, 2, W - 4, H - 4);                   // image frame
-    g.strokeStyle = "#3dffc5"; g.lineWidth = 1.5; g.strokeRect(96, 18, 36, 36);                       // a detection box
+    g.strokeStyle = "#e8251a"; g.lineWidth = 1.5; g.strokeRect(96, 18, 36, 36);                       // a detection box
     const d = g.getImageData(0, 0, W, H).data, px = [];
     for (let y = 0; y < H; y += 1) for (let x = 0; x < W; x += 1) {
       const o = (y * W + x) * 4;
-      if (d[o + 3] > 120) px.push([x, y, [d[o], d[o + 1], d[o + 2]]]);
+      if (d[o + 3] > 120) {
+        const r = d[o], gg = d[o + 1], b = d[o + 2];
+        const red = r > 180 && gg < 90 && b < 90;                    // keep the detection box in the accent
+        const l = Math.round(70 + (0.3 * r + 0.59 * gg + 0.11 * b) * 0.72); // everything else in greyscale
+        px.push([x, y, red ? RED : [l, l + 3, l + 6]]);
+      }
     }
     const out = [];
     for (let i = 0; i < N; i++) {
@@ -143,9 +139,9 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
   const MODES = [
-    { name: "QUANTUM", cond: "c = quantum", desc: "sampling a molecular graph", css: "var(--q)", project: "diffusion", tilt: 0.25, sway: 0.55 },
-    { name: "COMPUTER VISION", cond: "c = vision", desc: "sampling an image", css: "var(--cv)", project: "diffusion-cv", tilt: 0, sway: 0 },
-    { name: "AUTONOMOUS RACING", cond: "c = racing", desc: "sampling a circuit + racing line", css: "var(--race)", project: "diffusion-racing", tilt: 1.02, spin: 0.00022 },
+    { name: "QUANTUM", cond: "Condition: quantum", desc: "sampling a molecular graph", css: "var(--q)", project: "diffusion", tilt: 0.25, sway: 0.55 },
+    { name: "COMPUTER VISION", cond: "Condition: computer vision", desc: "sampling an image", css: "var(--cv)", project: "diffusion-cv", tilt: 0, sway: 0 },
+    { name: "AUTONOMOUS RACING", cond: "Condition: autonomous racing", desc: "sampling a circuit + racing line", css: "var(--race)", project: "diffusion-racing", tilt: 1.02, spin: 0.00022 },
   ];
   const DUR = 8200, FWD = 900, REV = 3800;
 
@@ -176,7 +172,7 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (i === m) { void t.offsetWidth; t.classList.add("on"); }
     });
     if (user) { auto = false; autoResume = performance.now() + 20000; tabBar.classList.add("paused"); }
-    if (reduceMotion) { snap(); draw(performance.now()); elStat.textContent = "x₀ · SAMPLE GENERATED ✓"; }
+    if (reduceMotion) { snap(); draw(performance.now()); elStat.textContent = "Sample generated"; }
   }
 
   function snap() {
@@ -196,7 +192,7 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (el < FWD) {
       const a = f(0.08 * (0.5 + el / FWD));
       P.forEach((p, i) => { const n = NOISE[i]; p.x += (n.x - p.x) * a; p.y += (n.y - p.y) * a; p.z += (n.z - p.z) * a; });
-      elStat.textContent = "q(xₜ | x₀) · ADDING NOISE";
+      elStat.textContent = "Adding noise";
     } else if (el < FWD + REV) {
       const step = Math.floor(((el - FWD) / REV) * 50), tt = 1000 - step * 20;
       const alpha = Math.pow(step / 50, 1.6), jitter = (1 - alpha) * 0.035, k = f(0.35);
@@ -206,11 +202,11 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
         p.y += (g.y * alpha + n.y * (1 - alpha) + rnd(jitter) - p.y) * k;
         p.z += (g.z * alpha + n.z * (1 - alpha) - p.z) * k;
       });
-      elStat.textContent = `p_θ(x | c) · t = ${String(tt).padStart(4, "0")}`;
+      elStat.textContent = `Denoising · t = ${tt}`;
     } else {
       const k = f(0.2);
       P.forEach((p, i) => { const g = T[i]; p.x += (g.x - p.x) * k; p.y += (g.y - p.y) * k; p.z += (g.z - p.z) * k; });
-      if (!done) { elStat.textContent = "x₀ · SAMPLE GENERATED ✓"; done = true; }
+      if (!done) { elStat.textContent = "Sample generated"; done = true; }
     }
     const kc = f(0.06);
     P.forEach((p, i) => { const c = T[i].c; p.r += (c[0] - p.r) * kc; p.g += (c[1] - p.g) * kc; p.b += (c[2] - p.b) * kc; p.s += (T[i].s - p.s) * kc; });
@@ -241,7 +237,7 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
         const th = ((now / 2600) % 1) * Math.PI * 2 - k * 0.035;
         const [x, z] = racingLine(th), [sx, sy, per] = project(x, 0, z, S, cx, cy);
         const r = (k === 0 ? 5 : 3.2 - k * 0.18) * DPR * per;
-        ctx.fillStyle = k === 0 ? "rgba(255,255,255,0.95)" : `rgba(255,106,61,${0.6 - k * 0.04})`;
+        ctx.fillStyle = k === 0 ? "rgba(255,255,255,0.95)" : `rgba(232,37,26,${0.7 - k * 0.045})`;
         ctx.beginPath(); ctx.arc(sx, sy, Math.max(0.5, r), 0, Math.PI * 2); ctx.fill();
       }
     }
@@ -277,30 +273,8 @@ document.querySelectorAll(".metric").forEach((m) => {
      <div class="m-val">${fmt(base)} → <b>${fmt(fin)}</b> &nbsp;${delta}</div>`);
 });
 
-// ---------- counters ----------
-function countUp(el) {
-  const target = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), suf = el.dataset.suffix || "";
-  if (reduceMotion) { el.textContent = target.toFixed(dec) + suf; return; }
-  const t0 = performance.now(), dur = 1400;
-  (function step(now) {
-    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-    el.textContent = (target * e).toFixed(dec) + suf;
-    if (k < 1) requestAnimationFrame(step);
-  })(t0);
-}
-
-// ---------- reveal on scroll ----------
-const io = new IntersectionObserver((entries) => {
-  entries.forEach((e) => {
-    if (!e.isIntersecting) return;
-    const el = e.target;
-    el.classList.add("in");
-    el.querySelectorAll("[data-count]").forEach(countUp);
-    el.querySelectorAll(".bar").forEach((b, i) => setTimeout(() => (b.style.width = b.dataset.w + "%"), i * 70));
-    io.unobserve(el);
-  });
-}, { threshold: 0.12 });
-document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+// bars are drawn straight away: nothing waits for a scroll to be readable
+document.querySelectorAll(".bar").forEach((b) => (b.style.width = b.dataset.w + "%"));
 
 // ---------- lifecycle rail + nav ----------
 const stages = [...document.querySelectorAll(".stage")];
@@ -328,7 +302,7 @@ onScroll();
 document.querySelectorAll(".proj[data-project]").forEach((card) => {
   const t = window.projectThumb && projectThumb(card.dataset.project);
   card.insertAdjacentHTML("afterbegin", t ? `<span class="proj-thumb">${t}</span>`
-    : `<span class="proj-thumb pending"><span class="mono">VISUALS · WRITE-UP IN PROGRESS</span></span>`);
+    : `<span class="proj-thumb pending"><span>Write-up in progress</span></span>`);
 });
 // ---------- project pop-ups ----------
 document.querySelectorAll("[data-project]").forEach((b) =>
@@ -344,7 +318,7 @@ frame.addEventListener("load", () => { frameReady = true; if (pending) { send(pe
 const send = (q) => frame.contentWindow.postMessage({ ask: q }, location.origin);
 
 function openChat(question) {
-  if (!frame.src) frame.src = "chat.html?embed=1&v=20261214";
+  if (!frame.src) frame.src = "chat.html?embed=1&v=20261215";
   body.classList.add("drawer-open");
   drawer.setAttribute("aria-hidden", "false");
   if (question) frameReady ? send(question) : (pending = question);
@@ -529,12 +503,3 @@ addEventListener("message", (e) => {
   list.addEventListener("mouseover", (e) => { const c = e.target.closest(".skx-chip"); if (c && matchMedia("(hover: hover)").matches) show(+c.dataset.g, +c.dataset.i); });
   show(1, 0); // start on Diffusion Models
 })();
-
-// ---------- cursor-follow glow on panels ----------
-document.addEventListener("pointermove", (e) => {
-  const p = e.target.closest && e.target.closest(".panel");
-  if (!p) return;
-  const r = p.getBoundingClientRect();
-  p.style.setProperty("--mx", e.clientX - r.left + "px");
-  p.style.setProperty("--my", e.clientY - r.top + "px");
-}, { passive: true });

@@ -19,7 +19,7 @@ const PROJECTS = [
       { type: "bars", title: "BERT router quality", unit: "", max: 1, rows: [["Router F1", 0.91]] },
     ],
     domain: "Medical",
-    color: "#3dffc5",
+    color: "#d5dbe0",
     title: "Recovery Engine",
     tagline: "A medical RAG system that checks its own answers",
     context: "Personal project · Jun 2026",
@@ -59,7 +59,7 @@ const PROJECTS = [
       { type: "ba", title: "GNN on held-out data", rows: [["MAE", 0.31, 0.12, 0.35, true, ""], ["Recall (%)", 71, 89, 100, false, "%"]] },
     ],
     domain: "Quantum",
-    color: "#9d7bff",
+    color: "#d5dbe0",
     title: "Quantum Ground-Truth Pipeline",
     tagline: "Validated graph datasets and GNNs for quantum systems",
     context: "Research · Uncharted Lab, Indiana University · 2026",
@@ -98,7 +98,7 @@ const PROJECTS = [
       { type: "ba", title: "Anomaly detection", rows: [["False positives (relative)", 100, 85, 100, true, "%"]] },
     ],
     domain: "Machine Learning",
-    color: "#2de2ff",
+    color: "#d5dbe0",
     title: "Recommender & Anomaly Detection at Scale",
     tagline: "Production ML on 10M records",
     context: "Work · Project 990 Inc. · Mar 2026 – Present",
@@ -138,7 +138,7 @@ const PROJECTS = [
       { type: "bars", title: "Valid samples per run", unit: "%", max: 100, rows: [["Valid", 80], ["Rejected", 20]] },
     ],
     domain: "Diffusion · Quantum",
-    color: "#9d7bff",
+    color: "#d5dbe0",
     title: "Conditional Diffusion for Quantum Data",
     tagline: "Generating and auditing synthetic samples of quantum systems",
     context: "Research · Uncharted Lab, Indiana University · 2026",
@@ -173,7 +173,7 @@ const PROJECTS = [
     highlight: "best speedup 1.43×, 90 runs, 0 failures",
     aliases: ["matxtract", "gpu benchmarking", "benchmark-testing-of-4050", "rtx 4050", "cuda benchmark", "hpc project", "sparse matrix"],
     domain: "HPC · GPU",
-    color: "#2de2ff",
+    color: "#d5dbe0",
     title: "MatXtract GPU Benchmarking",
     tagline: "Benchmarking and profiling a CUDA sparse-matrix library on an RTX 4050",
     context: "Course project · IU High Performance Computing (E517)",
@@ -216,7 +216,7 @@ const PROJECTS = [
     id: "compression",
     aliases: ["neural compression", "vision-creator", "vision creator", "hackathon project", "ocr pipeline", "dncnn"],
     domain: "Computer Vision · Hackathon",
-    color: "#ff4fd8",
+    color: "#d5dbe0",
     title: "Neural Compression Pipeline",
     tagline: "Noisy document image → denoising + OCR → lossless compression",
     context: "Hackathon project",
@@ -260,7 +260,7 @@ const PROJECTS = [
     highlight: "8-table 3NF schema covering 12 seasons",
     aliases: ["ipl", "cricket", "cricket analytics", "database project", "ipl analytics"],
     domain: "Data Engineering · Analytics",
-    color: "#3dffc5",
+    color: "#d5dbe0",
     title: "IPL Cricket Analytics",
     tagline: "A normalized MySQL database, Flask API and React dashboard for 12 IPL seasons",
     context: "Team project · IU Database Systems, Spring 2026 · with Tarun Malepati and Aditya Hiraman Gaidhani",
@@ -298,7 +298,7 @@ const PROJECTS = [
     id: "alzhrag",
     aliases: ["alzhrag", "alzh rag", "alzheimer", "alzheimers", "alzheimer's", "ontorag", "knowledge graph rag", "kg rag", "medcpt", "ontology rag"],
     domain: "Medical AI · RAG · Knowledge Graph",
-    color: "#3dffc5",
+    color: "#d5dbe0",
     title: "AlzhRAG: Ontology-Guided RAG for Alzheimer's Research",
     tagline: "Answers about Alzheimer's disease from 2023 research papers, with every claim cited",
     context: "Course project · ontology-guided retrieval-augmented generation",
@@ -343,7 +343,7 @@ const PROJECTS = [
     highlight: "ViT label suggestions that learn from each confirmed capture",
     aliases: ["freshq", "fresh q", "fridge", "fridge camera", "inventory app", "food inventory", "vit app"],
     domain: "Computer Vision · Product",
-    color: "#ff6a3d",
+    color: "#d5dbe0",
     title: "FreshQ: Fridge-Camera Inventory",
     tagline: "A camera that tracks what goes in and out of your fridge, and learns your items",
     context: "Personal project · working prototype",
@@ -384,7 +384,7 @@ const PROJECTS = [
     id: "diffusion-cv",
     aliases: ["computer vision diffusion", "stereo vision", "neuroplasticity", "vision diffusion"],
     domain: "Diffusion · Computer Vision",
-    color: "#2de2ff",
+    color: "#d5dbe0",
     title: "Diffusion Models for Computer Vision",
     tagline: "Applying diffusion models to visual data",
     context: "Diffusion project",
@@ -401,7 +401,7 @@ const PROJECTS = [
     id: "diffusion-racing",
     aliases: ["autonomous racing", "racing", "self-driving", "driving diffusion"],
     domain: "Diffusion · Autonomous Racing",
-    color: "#ff6a3d",
+    color: "#d5dbe0",
     title: "Diffusion Models for Autonomous Racing",
     tagline: "Applying diffusion models to autonomous racing",
     context: "Diffusion project",
@@ -434,14 +434,13 @@ const PROJECTS = [
     modal.innerHTML = `
       <div class="pm-scrim" data-close></div>
       <div class="pm-panel" tabindex="-1">
-        <div class="pm-corners"><i></i><i></i><i></i><i></i></div>
         <header class="pm-head">
           <div class="pm-id"><span class="pm-domain"></span><span class="pm-ctx"></span></div>
           <button class="pm-x" data-close aria-label="Close">✕</button>
         </header>
         <h2 class="pm-title"></h2>
         <p class="pm-tag"></p>
-        <ol class="pm-steps">${STEPS.map((s, i) => `<li data-step="${i}"><span>0${i + 1}</span>${s}</li>`).join("")}</ol>
+        <ol class="pm-steps">${STEPS.map((s, i) => `<li data-step="${i}">${s}</li>`).join("")}</ol>
         <div class="pm-body"></div>
         <footer class="pm-foot">
           <button class="pm-btn ghost" data-prev>← Back</button>
@@ -520,17 +519,17 @@ const PROJECTS = [
     return `
       <section class="pm-screen">
         <p class="pm-lead">${esc(s.overview)}</p>
-        ${s.problem ? `<div class="pm-block"><h4>// problem</h4><p>${esc(s.problem)}</p></div>` : ""}
-        ${s.approach ? `<div class="pm-block"><h4>// approach</h4>
+        ${s.problem ? `<div class="pm-block"><h4>The problem</h4><p>${esc(s.problem)}</p></div>` : ""}
+        ${s.approach ? `<div class="pm-block"><h4>How it works</h4>
           <ol class="pm-flow">${s.approach.map(([k, v]) => `<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join("")}</ol>
         </div>` : ""}
-        ${s.results ? `<div class="pm-block"><h4>// results</h4>
+        ${s.results ? `<div class="pm-block"><h4>Results</h4>
           <div class="pm-results">${s.results.map(([k, a, b]) => `
             <div><span class="pm-rl">${esc(k)}</span><span class="pm-rv">${a ? `<s>${esc(a)}</s> → ` : ""}<b>${esc(b)}</b></span></div>`).join("")}
           </div>
         </div>` : ""}
-        ${p.gallery ? `<div class="pm-block"><h4>// from the repo</h4>${galleryHTML(p.gallery)}</div>` : ""}
-        ${p.charts ? `<div class="pm-block"><h4>// graphs</h4><div class="pm-charts">${p.charts.map((c) => chartHTML(c)).join("")}</div></div>` : ""}
+        ${p.gallery ? `<div class="pm-block"><h4>From the repository</h4>${galleryHTML(p.gallery)}</div>` : ""}
+        ${p.charts ? `<div class="pm-block"><h4>Graphs</h4><div class="pm-charts">${p.charts.map((c) => chartHTML(c)).join("")}</div></div>` : ""}
         ${p.pending ? PENDING : ""}
         <div class="pm-stack">${(s.stack || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
       </section>`;
@@ -542,7 +541,7 @@ const PROJECTS = [
       <section class="pm-screen">
         <p class="pm-quote">“${esc(p.why.lead)}”</p>
         <div class="pm-why">${p.why.points.map(([k, v], i) => `
-          <div class="pm-why-item"><span class="pm-n">0${i + 1}</span><div><b>${esc(k)}</b><p>${esc(v)}</p></div></div>`).join("")}
+          <div class="pm-why-item"><div><b>${esc(k)}</b><p>${esc(v)}</p></div></div>`).join("")}
         </div>
       </section>`;
   }
@@ -568,7 +567,7 @@ const PROJECTS = [
     return `
       <section class="pm-screen pm-link">
         <div class="pm-portal"><div class="pm-ring"></div><div class="pm-ring r2"></div><div class="pm-gh">${LOCK_SVG}</div></div>
-        <div class="pm-badge">PRIVATE REPOSITORY</div>
+        <div class="pm-badge">Private repository</div>
         <h3>Code available on request</h3>
         <p>The code for <b>${esc(p.title)}</b> is private${esc(p.privateNote || "")}. I'm happy to walk through the architecture, design decisions and results.</p>
         <div class="pm-actions">
